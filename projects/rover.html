@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online-Controlled Rover - Onuralp A.</title>
+  <meta name="description" content="Remotely operated rover with live video streaming and sensor feedback - Advanced robotics and IoT integration project">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/projects/project-page.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+  
+  <nav class="neo-nav">
+    <div class="nav-top-bar">
+      <div class="nav-ticker-mini">
+        <div class="ticker-content-mini">
+          <span>SYSTEM [ONLINE] ✦ ROVER TELEMETRY ✦ UTC+2 ✦ </span>
+          <span>SYSTEM [ONLINE] ✦ ROVER TELEMETRY ✦ UTC+2 ✦ </span>
+          <span>SYSTEM [ONLINE] ✦ ROVER TELEMETRY ✦ UTC+2 ✦ </span>
+          <span>SYSTEM [ONLINE] ✦ ROVER TELEMETRY ✦ UTC+2 ✦ </span>
+        </div>
+      </div>
+    </div>
+    <div class="nav-content">
+      <a href="/" class="brand">akca<span class="brand-dot">.</span>dev</a>
+      <div class="nav-links">
+        <a href="/#about" class="nav-item">About</a>
+        <a href="/#projects" class="nav-item">Projects</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="neo-hero" style="padding-bottom: 50px;">
+      <div class="hero-card slide-up">
+        <div class="neo-badge slide-up delay-1">ROBOTICS & IOT</div>
+        <h1 class="hero-title slide-up delay-2" style="font-size: clamp(2.5rem, 5vw, 4rem);">ONLINE-CONTROLLED<br>ROVER</h1>
+        <p class="hero-text slide-up delay-3">Advanced robotics project featuring remote control, live video streaming, and omnidirectional movement.</p>
+        <div class="hero-actions slide-up delay-4">
+          <a href="https://hks26.tech/rover" target="_blank" class="neo-btn primary">Live Demo &rarr;</a>
+          <a href="/#projects" class="neo-btn">Back to Projects</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="neo-ticker">
+      <div class="ticker-content">
+        <span>ROBOTICS ✦ IOT ✦ NODE.JS ✦ MQTT ✦ ESP32 ✦ WEBSOCKETS ✦ ROBOTICS ✦ IOT ✦ NODE.JS ✦ MQTT ✦ ESP32 ✦ WEBSOCKETS ✦ </span>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="neo-about" id="features">
+      <div class="neo-container">
+        <h2 class="neo-heading pop-in">KEY FEATURES</h2>
+        
+        <div class="neo-grid">
+           <!-- Card 1 -->
+           <article class="project-card slide-up">
+              <div class="card-header"><span class="project-tag">INTERFACE</span></div>
+              <div class="card-body">
+                 <h3 class="project-title">INTUITIVE CONTROLS</h3>
+                 <p>Web-based interface with keyboard and gamepad support for precise movement.</p>
+                 <br>
+                 <p><strong>+</strong> WASD controls</p>
+                 <p><strong>+</strong> Xbox controller support</p>
+              </div>
+           </article>
+
+           <!-- Card 2 -->
+           <article class="project-card slide-up delay-1">
+              <div class="card-header"><span class="project-tag">HARDWARE</span></div>
+              <div class="card-body">
+                 <h3 class="project-title">LIVE VIDEO STREAM</h3>
+                 <p>Real-time HD video streaming using ESP32-CAM camera.</p>
+              </div>
+           </article>
+           
+           <!-- Card 3 -->
+           <article class="project-card slide-up delay-2">
+              <div class="card-header"><span class="project-tag">NETWORK</span></div>
+              <div class="card-body">
+                 <h3 class="project-title">CONNECTIVITY</h3>
+                 <p>WebSocket connection mapping directly to MQTT over Mosquitto.</p>
+              </div>
+           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="neo-projects" style="padding-top: 0;">
+      <div class="neo-container">
+        <h2 class="neo-heading pop-in">GALLERY</h2>
+        <div class="neo-form slide-up" style="padding: 20px;">
+           <video controls poster="/images/rover/thumbnail.png" style="width: 100%; border: var(--border-weight) solid var(--border-color); background: #000;">
+              <source src="/images/rover/rover.mp4" type="video/mp4">
+           </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHALLENGES -->
+    <section class="neo-contact" style="padding-top: 0;">
+      <div class="neo-container">
+        <h2 class="neo-heading pop-in">CHALLENGES</h2>
+        <div class="neo-grid">
+           
+           <article class="project-card slide-up">
+              <div class="card-header" style="background-color: var(--accent-color);"><span class="project-tag" style="color: #fff;">SOLVED</span></div>
+              <div class="card-body">
+                 <h3 class="project-title" style="font-size: 20px;">MOTORS RANDOM STOP</h3>
+                 <p style="background: var(--bg-color); padding: 10px; border: 2px solid var(--border-color); border-bottom: none;"><strong>PROBLEM:</strong> Voltage drops when Arduino powered via USB.</p>
+                 <p style="background: var(--accent-secondary); padding: 10px; border: 2px solid var(--border-color);"><strong>SOLUTION:</strong> Dedicated external power supply.</p>
+              </div>
+           </article>
+
+           <article class="project-card slide-up delay-1">
+              <div class="card-header" style="background-color: var(--accent-color);"><span class="project-tag" style="color: #fff;">SOLVED</span></div>
+              <div class="card-body">
+                 <h3 class="project-title" style="font-size: 20px;">MQTT HOTSPOT ONLY</h3>
+                 <p style="background: var(--bg-color); padding: 10px; border: 2px solid var(--border-color); border-bottom: none;"><strong>PROBLEM:</strong> Routers block default port 1883.</p>
+                 <p style="background: var(--accent-secondary); padding: 10px; border: 2px solid var(--border-color);"><strong>SOLUTION:</strong> NGINX reverse proxy on port 443.</p>
+              </div>
+           </article>
+
+           <article class="project-card slide-up delay-2">
+              <div class="card-header" style="background-color: var(--accent-color);"><span class="project-tag" style="color: #fff;">SOLVED</span></div>
+              <div class="card-body">
+                 <h3 class="project-title" style="font-size: 20px;">WSS MQTT BROWSER</h3>
+                 <p style="background: var(--bg-color); padding: 10px; border: 2px solid var(--border-color); border-bottom: none;"><strong>PROBLEM:</strong> Browsers require MQTT over WSS.</p>
+                 <p style="background: var(--accent-secondary); padding: 10px; border: 2px solid var(--border-color);"><strong>SOLUTION:</strong> WSS on port 9001 routed through NGINX.</p>
+              </div>
+           </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>

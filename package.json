@@ -1,0 +1,17 @@
+{
+  "name": "professional-portfolio",
+  "version": "1.0.0",
+  "description": "A professional portfolio website showcasing innovative projects in AI, robotics, and web development",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": ["portfolio", "web-development", "ai", "robotics"],
+  "author": "Onuralp A.",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
