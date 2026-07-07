@@ -5,173 +5,304 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Onuralp Akca – Portfolio</title>
   <meta name="description" content="Onuralp Akca's tech portfolio - showcasing innovative projects in AI, robotics, and web development">
+  <script>
+    // Runs synchronously before first paint so the intro can hide nav/hero via
+    // CSS with zero flash. Skips itself for reduced-motion visitors and for
+    // repeat views within the same session ("einmalig beim ersten Laden").
+    (function () {
+      try {
+        var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var seen = sessionStorage.getItem('akca-intro-seen');
+        if (!reduced && !seen) {
+          document.documentElement.classList.add('intro-pending');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.ico">
 </head>
 <body>
-  
+
+  <div class="intro-overlay" aria-hidden="true">
+    <svg class="intro-mark" viewBox="0 0 200 200" focusable="false">
+      <path id="introMarkPath" d="M100,48 L146,152 L122,152 L113,130 L87,130 L78,152 L54,152 Z M96,112 L104,112 L100,94 Z"></path>
+    </svg>
+  </div>
+
   <nav class="neo-nav">
-    <div class="nav-top-bar">
+    <div class="nav-top-bar" aria-hidden="true">
       <div class="nav-ticker-mini">
-        <div class="ticker-content-mini">
-          <span>SYSTEM [ONLINE] ✦ AVAILABLE FOR OPPORTUNITIES ✦ UTC+2 ✦ </span>
-          <span>SYSTEM [ONLINE] ✦ AVAILABLE FOR OPPORTUNITIES ✦ UTC+2 ✦ </span>
-          <span>SYSTEM [ONLINE] ✦ AVAILABLE FOR OPPORTUNITIES ✦ UTC+2 ✦ </span>
-          <span>SYSTEM [ONLINE] ✦ AVAILABLE FOR OPPORTUNITIES ✦ UTC+2 ✦ </span>
+        <div class="ticker-content-mini" id="statusTicker">
+          <span class="ticker-group">
+            <span class="ticker-word">SYSTEM <span class="ticker-accent">[ONLINE]</span></span><span class="ticker-accent">✦</span>
+            <span class="ticker-word">AVAILABLE FOR OPPORTUNITIES</span><span class="ticker-accent">✦</span>
+            <span class="ticker-word">UTC+2</span><span class="ticker-accent">✦</span>
+          </span>
+          <span class="ticker-group">
+            <span class="ticker-word">SYSTEM <span class="ticker-accent">[ONLINE]</span></span><span class="ticker-accent">✦</span>
+            <span class="ticker-word">AVAILABLE FOR OPPORTUNITIES</span><span class="ticker-accent">✦</span>
+            <span class="ticker-word">UTC+2</span><span class="ticker-accent">✦</span>
+          </span>
         </div>
       </div>
     </div>
     <div class="nav-content">
       <a href="#" class="brand">akca<span class="brand-dot">.</span>dev</a>
-      <div class="nav-links">
-        <a href="#about" class="nav-item">About</a>
-        <a href="#projects" class="nav-item">Projects</a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about" class="nav-item">
+          <span class="nav-item-label">About</span>
+          <svg class="nav-underline" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="nav-underline-path" d="M0,2 L100,2"></path>
+          </svg>
+        </a>
+        <a href="#projects" class="nav-item">
+          <span class="nav-item-label">Projects</span>
+          <svg class="nav-underline" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="nav-underline-path" d="M0,2 L100,2"></path>
+          </svg>
+        </a>
         <a href="#contact" class="nav-item btn-nav">Contact</a>
       </div>
     </div>
   </nav>
 
   <main>
-    <header class="neo-hero" id="hero">
-      <div class="hero-card slide-up">
-        <div class="neo-badge slide-up delay-1">AVAILABLE FOR WORK <span class="blink"></span></div>
-        <h1 class="hero-title slide-up delay-2">ONURALP AKCA</h1>
-        <p class="hero-text slide-up delay-3">I build impactful, innovative digital experiences in robotics, AI, and web.</p>
-        <div class="hero-actions slide-up delay-4">
-          <a href="projects/nowtt.html" class="neo-btn primary" style="background-color: #E36414; border-color: #E36414; color: #FFF; animation: pulse 2s infinite;">🔥 View NowTT Case Study</a>
-          <a href="#projects" class="neo-btn secondary">Explore Work &rarr;</a>
+    <header class="scroll-hero" id="hero">
+      <div class="scroll-hero-pin">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="hero-accent-shape hero-accent-shape--1" aria-hidden="true"></div>
+        <div class="hero-accent-shape hero-accent-shape--2" aria-hidden="true"></div>
+
+        <div class="hero-parallax-content">
+          <div class="neo-badge">AVAILABLE FOR WORK <span class="blink"></span></div>
+
+          <svg class="hero-morph-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <path id="morphPath" d="M100,88 C106.6,88 112,93.4 112,100 C112,106.6 106.6,112 100,112 C93.4,112 88,106.6 88,100 C88,93.4 93.4,88 100,88 Z"></path>
+          </svg>
+
+          <h1 class="wordmark">AKCA</h1>
+
+          <p class="hero-text">I build impactful, innovative digital experiences in robotics, AI, and web.</p>
+          <div class="hero-actions">
+            <a href="projects/nowtt.html" class="neo-btn primary" style="background-color: #E36414; border-color: #E36414; color: #FFF;">🔥 View NowTT Case Study</a>
+            <a href="#projects" class="neo-btn secondary">Explore Work &rarr;</a>
+          </div>
         </div>
+
+        <div class="hero-scroll-cue" aria-hidden="true">SCROLL ↓</div>
       </div>
     </header>
 
-    <div class="neo-ticker">
-      <div class="ticker-content">
-        <span>JAVASCRIPT ✦ NODE.JS ✦ PYTHON ✦ AI/ML ✦ ROBOTICS ✦ GODOT ✦ UNITY ✦ WEB DEV ✦ JAVASCRIPT ✦ NODE.JS ✦ PYTHON ✦ AI/ML ✦ ROBOTICS ✦ GODOT ✦ UNITY ✦ WEB DEV ✦</span>
+    <div class="neo-ticker" aria-hidden="true">
+      <div class="ticker-content" id="skillsTicker">
+        <span class="ticker-group">
+          <span class="ticker-word">JAVASCRIPT</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">NODE.JS</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">PYTHON</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">AI/ML</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">ROBOTICS</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">GODOT</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">UNITY</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">WEB DEV</span><span class="ticker-accent">✦</span>
+        </span>
+        <span class="ticker-group">
+          <span class="ticker-word">JAVASCRIPT</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">NODE.JS</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">PYTHON</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">AI/ML</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">ROBOTICS</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">GODOT</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">UNITY</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">WEB DEV</span><span class="ticker-accent">✦</span>
+        </span>
       </div>
     </div>
 
-    <section class="neo-about" id="about">
-      <div class="neo-container">
-        <h2 class="neo-heading pop-in">ABOUT ME</h2>
-        <div class="about-card slide-up">
-           <p>19yo tech enthusiast, passionately building innovative projects that make a difference.</p>
+    <section class="about-section" id="about">
+      <div class="neo-container about-grid">
+        <div class="about-copy">
+          <span class="about-eyebrow">About Me</span>
+          <h2 class="about-headline">Curiosity, <span class="about-headline-accent">compiled.</span></h2>
+          <p class="about-text" id="aboutText">19yo tech enthusiast, passionately building innovative projects across <span class="about-keyword">robotics</span>, <span class="about-keyword">AI</span>, and <span class="about-keyword">web</span> development — turning curiosity into things that make a difference.</p>
+        </div>
+        <div class="about-graphic" aria-hidden="true">
+          <svg class="about-shape" viewBox="0 0 240 240" focusable="false">
+            <path d="M120,20 C170,22 214,60 218,112 C222,166 182,214 126,218 C70,222 26,180 22,124 C18,66 68,18 120,20 Z"></path>
+            <circle cx="120" cy="120" r="7"></circle>
+          </svg>
         </div>
       </div>
     </section>
 
-    <section class="neo-projects" id="projects">
-      <div class="neo-container">
-        <h2 class="neo-heading pop-in">SELECTED WORKS</h2>
-        
-        <div class="neo-grid">
-          <article class="project-card slide-up">
-            <div class="card-header" style="background-color: var(--accent-color);">
-              <span class="project-tag" style="color: white;">APP DEV</span>
+    <section class="projects-section" id="projects">
+      <div class="neo-container projects-intro">
+        <span class="projects-eyebrow">Selected Works</span>
+        <h2 class="projects-heading">Things I've<br>shipped.</h2>
+      </div>
+
+      <div class="projects-pin" id="projectsPin">
+        <div class="projects-track" id="projectsTrack">
+
+          <article class="work-card" style="--card-accent: var(--accent);">
+            <div class="work-card-cover">
+              <img src="images/main/hero.png" alt="NOWTT app interface" loading="lazy">
             </div>
-            <div class="card-body">
-              <h3 class="project-title">NOWTT</h3>
-              <p>A polished, cross-platform mobile hub for students providing an interactive timetable, homework tracking, and smart notifications.</p>
-            </div>
-            <div class="card-footer">
-               <a href="projects/nowtt.html" class="neo-btn primary sm" style="width: 100%;">View Case Study</a>
+            <div class="work-card-body">
+              <div class="work-card-tags">
+                <span class="work-tag">React Native</span>
+                <span class="work-tag">Node.js</span>
+              </div>
+              <h3 class="work-card-title">NOWTT</h3>
+              <p class="work-card-blurb">A polished, cross-platform mobile hub for students — interactive timetable, homework tracking, smart notifications.</p>
+              <a href="projects/nowtt.html" class="work-card-link">View Case Study <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
 
-          <article class="project-card slide-up delay-1">
-            <div class="card-header">
-              <span class="project-tag">ROBOTICS</span>
+          <article class="work-card" style="--card-accent: oklch(from var(--accent) l c calc(h + 55));">
+            <div class="work-card-cover">
+              <img src="images/rover/thumbnail.png" alt="Online-controlled rover" loading="lazy">
             </div>
-            <div class="card-body">
-              <h3 class="project-title">ONLINE-CONTROLLED ROVER</h3>
-              <p>Remotely operated rover with live video streaming and controller support. Built with Arduino, ESP32, MQTT Broker and Node.js.</p>
-            </div>
-            <div class="card-footer">
-               <a href="projects/rover.html" class="neo-btn sm">View</a>
-               <a href="https://hks26.tech/rover" target="_blank" class="neo-btn primary sm">Live Demo</a>
-            </div>
-          </article>
-
-          <article class="project-card slide-up delay-2">
-            <div class="card-header">
-              <span class="project-tag">WEB DEV</span>
-            </div>
-            <div class="card-body">
-              <h3 class="project-title">FOOTBALL TICKET SYSTEM</h3>
-              <p>Comprehensive online ticketing platform for our football club with integrated Ko-Fi payment system using Webhooks.</p>
-            </div>
-            <div class="card-footer">
-               <a href="projects/ticket-shop.html" class="neo-btn sm">View</a>
-               <a href="https://hks26.tech/" target="_blank" class="neo-btn primary sm">Site</a>
+            <div class="work-card-body">
+              <div class="work-card-tags">
+                <span class="work-tag">Arduino</span>
+                <span class="work-tag">ESP32</span>
+                <span class="work-tag">MQTT</span>
+              </div>
+              <h3 class="work-card-title">Online-Controlled Rover</h3>
+              <p class="work-card-blurb">Remotely operated rover with live video streaming and controller support, built on Arduino, ESP32, MQTT and Node.js.</p>
+              <a href="projects/rover.html" class="work-card-link">View Project <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
 
-          <article class="project-card slide-up delay-1">
-            <div class="card-header">
-              <span class="project-tag">GAME DEV</span>
+          <article class="work-card" style="--card-accent: oklch(from var(--accent) l c calc(h + 110));">
+            <div class="work-card-cover">
+              <img src="images/tickets/example_ticket.png" alt="Football ticket system interface" loading="lazy">
             </div>
-            <div class="card-body">
-              <h3 class="project-title">CRR:ZR</h3>
-              <p>A wave-based zombie horror FPS made with Godot. Inspired by the Call of Duty Zombies franchise.</p>
-            </div>
-            <div class="card-footer">
-               <a href="projects/crrzr.html" class="neo-btn sm">View</a>
-               <a href="https://intcook.itch.io/crrzr" target="_blank" class="neo-btn primary sm">Itch.io</a>
+            <div class="work-card-body">
+              <div class="work-card-tags">
+                <span class="work-tag">Node.js</span>
+                <span class="work-tag">Webhooks</span>
+              </div>
+              <h3 class="work-card-title">Football Ticket System</h3>
+              <p class="work-card-blurb">Comprehensive online ticketing platform for our football club, with an integrated Ko-Fi payment webhook flow.</p>
+              <a href="projects/ticket-shop.html" class="work-card-link">View Project <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
 
-          <article class="project-card slide-up delay-2">
-            <div class="card-header">
-              <span class="project-tag">AI</span>
+          <article class="work-card" style="--card-accent: oklch(from var(--accent) l c calc(h - 55));">
+            <div class="work-card-cover">
+              <img src="images/game/environment.png" alt="CRR:ZR game environment" loading="lazy">
             </div>
-            <div class="card-body">
-              <h3 class="project-title">MATERIAL RECOGNIZER</h3>
-              <p>Computer vision project using machine learning to identify recyclable materials for environmental sustainability.</p>
-            </div>
-            <div class="card-footer">
-               <span class="neo-placeholder"></span>
-               <a href="https://sortsmart.netlify.app/" target="_blank" class="neo-btn primary sm">Demo</a>
+            <div class="work-card-body">
+              <div class="work-card-tags">
+                <span class="work-tag">Godot</span>
+                <span class="work-tag">GDScript</span>
+              </div>
+              <h3 class="work-card-title">CRR:ZR</h3>
+              <p class="work-card-blurb">A wave-based zombie horror FPS made with Godot, inspired by the Call of Duty Zombies franchise.</p>
+              <a href="projects/crrzr.html" class="work-card-link">View Project <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
+
+          <article class="work-card" style="--card-accent: oklch(from var(--accent) l c calc(h + 165));">
+            <div class="work-card-cover work-card-cover--placeholder">
+              <svg viewBox="0 0 200 140" aria-hidden="true" focusable="false">
+                <rect x="20" y="15" width="160" height="110" rx="6"></rect>
+                <path d="M20,95 L70,55 L105,80 L140,45 L180,75"></path>
+                <circle cx="100" cy="70" r="5"></circle>
+              </svg>
+            </div>
+            <div class="work-card-body">
+              <div class="work-card-tags">
+                <span class="work-tag">Python</span>
+                <span class="work-tag">Computer Vision</span>
+              </div>
+              <h3 class="work-card-title">Material Recognizer</h3>
+              <p class="work-card-blurb">Computer vision project using machine learning to identify recyclable materials for environmental sustainability.</p>
+              <a href="https://sortsmart.netlify.app/" target="_blank" class="work-card-link">Try Demo <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <section class="neo-contact" id="contact">
+    <section class="contact-section" id="contact">
+      <div class="contact-ambient" aria-hidden="true">
+        <div class="contact-blob"></div>
+        <svg class="contact-grain" preserveAspectRatio="none">
+          <filter id="grainFilter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence>
+            <feColorMatrix type="saturate" values="0"></feColorMatrix>
+          </filter>
+          <rect width="100%" height="100%" filter="url(#grainFilter)"></rect>
+        </svg>
+      </div>
+
       <div class="neo-container">
-        <h2 class="neo-heading pop-in">LET'S CONNECT</h2>
+        <div class="contact-headline-wrap">
+          <h2 class="contact-headline">Let's build<br>something.</h2>
+          <div class="contact-headline-fill" id="contactHeadlineFill" aria-hidden="true">Let's build<br>something.</div>
+        </div>
+
         <div class="contact-grid">
-           <form class="neo-form slide-up" action="https://formspree.io/f/xrblzprw" method="POST">
-             <div class="input-group">
-               <label>NAME</label>
-               <input type="text" name="name" required>
-             </div>
-             <div class="input-group">
-               <label>EMAIL</label>
-               <input type="email" name="email" required>
-             </div>
-             <div class="input-group">
-               <label>MESSAGE</label>
-               <textarea name="message" rows="4" required></textarea>
-             </div>
-             <button type="submit" class="neo-btn primary">SEND MESSAGE</button>
-           </form>
-           
-           <div class="contact-info-card slide-up delay-1">
-             <h3>REACH OUT</h3>
-             <p>I'm always open to discussing new opportunities, creative projects, or potential collaborations.</p>
-             <div class="social-links">
-                <a href="https://github.com/Script-hpp" target="_blank" class="neo-icon-btn">GitHub</a>
-                <a href="mailto:onuralpakca36@gmail.com" class="neo-icon-btn">Email</a>
-             </div>
-           </div>
+          <form class="neo-form" action="https://formspree.io/f/xrblzprw" method="POST">
+            <div class="input-group">
+              <label>NAME</label>
+              <input type="text" name="name" required>
+            </div>
+            <div class="input-group">
+              <label>EMAIL</label>
+              <input type="email" name="email" required>
+            </div>
+            <div class="input-group">
+              <label>MESSAGE</label>
+              <textarea name="message" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="neo-btn primary">Send Message</button>
+          </form>
+
+          <div class="contact-info-card">
+            <h3>Reach Out</h3>
+            <p>I'm always open to discussing new opportunities, creative projects, or potential collaborations.</p>
+            <div class="social-links">
+              <a href="https://github.com/Script-hpp" target="_blank" class="contact-link">
+                <span class="contact-link-fill" aria-hidden="true"></span>
+                <span class="contact-link-label">GitHub</span>
+              </a>
+              <a href="mailto:onuralpakca36@gmail.com" class="contact-link">
+                <span class="contact-link-fill" aria-hidden="true"></span>
+                <span class="contact-link-label">Email</span>
+              </a>
+            </div>
+          </div>
         </div>
+
+        <footer class="site-footer">
+          <span>&copy; 2026 Onuralp Akca</span>
+          <span>Built with GSAP &amp; Lenis</span>
+        </footer>
       </div>
     </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/MorphSVGPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/DrawSVGPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1/dist/lenis.min.js"></script>
+  <script src="/page-transitions.js"></script>
+  <script src="/micro-interactions.js"></script>
   <script type="module" src="/script.js"></script>
 </body>
 </html>

@@ -2,6 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <script>
+    // Runs synchronously before first paint. Pre-covers the page with the
+    // page-transition overlay so page-transitions.js can wipe it away with
+    // zero flash — only when this browser lacks native cross-document View
+    // Transitions (which handle their own reveal) and isn't reduced-motion.
+    (function () {
+      try {
+        var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var supportsVT = 'onpagereveal' in window;
+        if (!reduced && !supportsVT) {
+          document.documentElement.classList.add('page-transition-pending');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HKS Ticket Shop - Onuralp Akca</title>
   <meta name="description" content="Online Ticket Shop for School Football matches using KoFi Webhooks, SMTP Protocols, and Firebase.">
@@ -13,7 +28,9 @@
   <link rel="icon" href="/favicon.ico">
 </head>
 <body>
-  
+
+  <div class="page-transition-overlay" aria-hidden="true"></div>
+
   <nav class="neo-nav">
     <div class="nav-top-bar">
       <div class="nav-ticker-mini">
@@ -154,6 +171,8 @@
 
   </main>
 
+  <script src="/page-transitions.js"></script>
+  <script src="/micro-interactions.js"></script>
   <script src="/script.js"></script>
 </body>
 </html>

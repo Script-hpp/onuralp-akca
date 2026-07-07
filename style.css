@@ -1,19 +1,83 @@
-/* NEO-BRUTALISM: REFINED, STRUCTURED, ANIMATED */
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap');
+/* MOTION-FIRST DESIGN SYSTEM */
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap');
 
 :root {
-  --bg-color: #F4F1ED;     /* Warm Cream */
-  --text-color: #111111;   /* Almost Black */
-  --accent-color: #0E4D2C; /* Dark Green requested by user */
-  --accent-secondary: #E3D9C6; /* Soft Beige for contrasts */
-  --border-color: #111111;
-  --card-bg: #FFFFFF;
-  --font-display: 'Syne', sans-serif;
-  --font-mono: 'DM Mono', monospace;
-  
-  --border-weight: 3px;
-  --hard-shadow: 6px 6px 0px var(--border-color);
-  --hard-shadow-hover: 2px 2px 0px var(--border-color);
+  color-scheme: dark;
+
+  /* ---- Core palette (OKLCH) — swap any of these to re-theme the whole site ---- */
+  --bg: oklch(15% 0.004 285);            /* near-black background */
+  --bg-elevated: oklch(21% 0.006 285);   /* cards, headers, chips */
+  --bg-elevated-2: oklch(27% 0.008 285); /* hover / active surfaces */
+  --fg: oklch(96% 0.004 90);             /* off-white text */
+  --fg-muted: oklch(72% 0.008 285);      /* secondary text */
+  --border-subtle: oklch(34% 0.008 285); /* hairline borders/dividers */
+
+  --accent: oklch(70% 0.17 152);         /* single strong accent — akca green */
+  --accent-fg: oklch(15% 0.03 152);      /* text placed on top of --accent */
+  --accent-soft: oklch(from var(--accent) calc(l + 0.1) c h);
+  --accent-strong: oklch(from var(--accent) calc(l - 0.16) c h);
+  --accent-glow: oklch(from var(--accent) l c h / 0.35);
+
+  /* ---- Legacy aliases so existing rules keep working through the new system ---- */
+  --bg-color: var(--bg);
+  --text-color: var(--fg);
+  --accent-color: var(--accent);
+  --accent-secondary: var(--bg-elevated);
+  --border-color: var(--border-subtle);
+  --card-bg: var(--bg-elevated);
+
+  /* ---- Typography — sans for headlines & body, mono only as a labels/meta accent ---- */
+  --font-display: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+
+  /* Fluid type scale — big contrast between headline and meta sizes */
+  --step--1: clamp(0.78rem, 0.75rem + 0.15vw, 0.875rem);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.75rem, 1.5rem + 1.25vw, 2.25rem);
+  --step-3: clamp(2.25rem, 1.85rem + 2vw, 3rem);
+  --step-4: clamp(3rem, 2.2rem + 4vw, 5rem);
+  --step-5: clamp(3.5rem, 2.3rem + 6vw, 7rem);
+
+  /* ---- Spacing scale (4px base) ---- */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-7: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+  --space-9: 6rem;     /* 96px */
+  --space-10: 8rem;    /* 128px */
+
+  /* ---- Radius — soft corners instead of 0px ---- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* ---- Shadows — soft/diffuse instead of hard offsets ---- */
+  --shadow-sm: 0 1px 3px oklch(0% 0 0 / 0.3);
+  --shadow-md: 0 6px 20px oklch(0% 0 0 / 0.32);
+  --shadow-lg: 0 16px 48px oklch(0% 0 0 / 0.4);
+  --shadow-accent: 0 8px 28px var(--accent-glow);
+
+  /* ---- Legacy border/shadow aliases ---- */
+  --border-weight: 1px;
+  --hard-shadow: var(--shadow-md);
+  --hard-shadow-hover: var(--shadow-sm);
+
+  /* ---- Motion rhythm — one duration/ease scale for every hover/micro-
+     interaction on the site (cursor, magnetic pulls, fill-sweeps, tilt),
+     so they all share the same tempo instead of each picking their own. ---- */
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-instant: 0.12s;
+  --duration-fast: 0.2s;
+  --duration-base: 0.3s;
+  --duration-slow: 0.5s;
+  --duration-slower: 0.8s;
 }
 
 * {
@@ -26,23 +90,300 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  background-color: var(--bg-color);
-  color: var(--text-color);
+/* ---------------------------------------------------------------------------
+   PAGE TRANSITIONS (site-wide, every route)
+   Preferred path: the native Cross-Document View Transitions API (Chromium
+   126+). Opting in via `@view-transition` makes the browser itself snapshot
+   the outgoing/incoming documents into ::view-transition-old(root) /
+   ::view-transition-new(root) — the keyframes below replace the default
+   cross-fade with an accent-colored wipe (page-transitions.js does nothing
+   extra for this path beyond a ScrollTrigger refresh on arrival).
+   Fallback path (browsers without support, e.g. Firefox/Safari today):
+   page-transitions.js manually drives .page-transition-overlay below with
+   the same wipe-in/wipe-out choreography before/after a real navigation.
+--------------------------------------------------------------------------- */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) {
+    animation-duration: 0.5s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  /* Shows through the gap while the old page wipes away and before the new
+     page wipes in — this is what makes the transition read as an accent
+     wipe rather than a plain cross-fade. */
+  ::view-transition-image-pair(root) {
+    background-color: var(--accent);
+  }
+
+  ::view-transition-old(root) {
+    animation-name: pageWipeOut;
+    animation-duration: 0.35s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    animation-fill-mode: forwards;
+  }
+
+  ::view-transition-new(root) {
+    animation-name: pageWipeIn;
+    animation-duration: 0.35s;
+    animation-delay: 0.3s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    animation-fill-mode: backwards;
+  }
+}
+
+@keyframes pageWipeOut {
+  to { clip-path: inset(0 0 0 100%); }
+}
+
+@keyframes pageWipeIn {
+  from { clip-path: inset(0 100% 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* Fallback overlay element (created by page-transitions.js if not already
+   present in markup — the four project-detail pages include it directly in
+   HTML, pre-covering the page via html.page-transition-pending below, so
+   there's no flash of unwiped content before the script can wipe it away). */
+.page-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.page-transition-overlay.is-wiping-in {
+  transform: scaleX(1);
+  transition: transform var(--duration-base) var(--ease-in-out);
+}
+
+.page-transition-overlay.is-wiping-out {
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--duration-base) var(--ease-in-out);
+}
+
+html.page-transition-pending .page-transition-overlay {
+  transform: scaleX(1);
+}
+
+/* ---------------------------------------------------------------------------
+   GLOBAL MICRO-INTERACTIONS (site-wide, every route)
+   A thin, deliberately sparse layer on top of everything else: custom
+   cursor, magnetic + fill-sweep on primary buttons, subtle 3D tilt on a
+   couple of image/card surfaces. Built in micro-interactions.js, vanilla JS
+   (no GSAP dependency) so it works uniformly on project-detail pages too.
+   Disabled outright on touch/coarse-pointer devices and reduced-motion.
+--------------------------------------------------------------------------- */
+.custom-cursor-dot,
+.custom-cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-100px, -100px);
+}
+
+.custom-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--accent);
+}
+
+.custom-cursor-follower {
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--accent);
+  transition:
+    width var(--duration-fast) var(--ease-out),
+    height var(--duration-fast) var(--ease-out),
+    margin var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.custom-cursor-follower.is-active {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  background: var(--accent-glow);
+}
+
+.custom-cursor-follower.has-label {
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.custom-cursor-label {
   font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--accent-fg);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.custom-cursor-follower.has-label .custom-cursor-label {
+  opacity: 1;
+}
+
+/* Only hides the native cursor once JS confirms a non-touch, motion-OK
+   context and actually spawns the custom one — never traps a user with no
+   visible cursor if the script fails to load. */
+html.has-custom-cursor,
+html.has-custom-cursor a,
+html.has-custom-cursor button {
+  cursor: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor-dot,
+  .custom-cursor-follower {
+    display: none !important;
+  }
+}
+
+/* Magnetic + fill-sweep on every primary button, site-wide. */
+.neo-btn.primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: box-shadow var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.neo-btn.primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent-strong);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) var(--ease-in-out);
+}
+
+.neo-btn.primary:hover::before,
+.neo-btn.primary:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* Magnetic pull replaces the plain lift on primary buttons specifically —
+   micro-interactions.js drives translate() on mousemove; this transition is
+   what makes each update read as a smooth pull instead of a snap. */
+.neo-btn:not(.primary):hover {
+  transform: translateY(-2px);
+}
+
+/* Subtle 3D tilt-to-cursor on a couple of image/card surfaces. Targets a
+   child element in each case — never .work-card or .about-graphic
+   themselves, which GSAP already animates (scale/rotate/clip-path on scroll,
+   parallax yPercent) — so the two transform sources never fight each other. */
+.work-card-cover,
+.about-shape {
+  transition: transform var(--duration-base) var(--ease-out);
+  will-change: transform;
+}
+
+/* ---------------------------------------------------------------------------
+   PAGE-LOAD INTRO
+   `html.intro-pending` is added by a blocking inline script in <head> (skipped
+   for reduced-motion / repeat visits), so nav + hero start hidden with zero
+   flash. script.js's GSAP timeline then draws the mark, fades the curtain and
+   staggers nav+hero in. The animation-delay rules below are a pure-CSS safety
+   net: if GSAP/script.js ever fails to load, everything still becomes visible
+   on its own after 2.5s instead of staying hidden forever.
+--------------------------------------------------------------------------- */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  pointer-events: none;
+}
+
+html.intro-pending .intro-overlay {
+  display: flex;
+  animation: introFallbackHideOverlay 0s 2.5s forwards;
+}
+
+.intro-mark {
+  width: clamp(64px, 12vw, 110px);
+  height: auto;
+}
+
+.intro-mark path {
+  fill: var(--accent);
+  fill-opacity: 0;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+html.intro-pending .neo-nav,
+html.intro-pending .hero-parallax-content > * {
+  opacity: 0;
+  animation: introFallbackReveal 0s 2.5s forwards;
+}
+
+@keyframes introFallbackHideOverlay {
+  to { display: none; }
+}
+
+@keyframes introFallbackReveal {
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neo-nav, .nav-top-bar, .nav-content {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: var(--step-0);
   line-height: 1.6;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: var(--accent-color);
-  color: var(--card-bg);
+  background: var(--accent);
+  color: var(--accent-fg);
 }
 
 .neo-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 40px;
+  padding: 0 var(--space-7);
 }
 
 /* NAVIGATION HEADER */
@@ -50,137 +391,329 @@ body {
   position: fixed;
   top: 0;
   width: 100%;
-  background-color: var(--bg-color);
+  background-color: var(--bg);
   border-bottom: var(--border-weight) solid var(--border-color);
   z-index: 1000;
   display: flex;
   flex-direction: column;
+  transition: background-color var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+}
+
+/* Compact/blurred state toggled by script.js on scroll-down, cleared on
+   scroll-up — driven by ScrollTrigger direction detection, eased by these
+   CSS transitions rather than per-frame tweening. */
+.neo-nav.nav-compact {
+  background-color: oklch(from var(--bg) l c h / 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-md);
 }
 
 .nav-top-bar {
-  background: var(--accent-color);
-  color: #fff;
+  background: var(--bg-elevated);
+  color: var(--fg-muted);
   border-bottom: var(--border-weight) solid var(--border-color);
   overflow: hidden;
   display: flex;
+  max-height: 40px;
+  transition: max-height var(--duration-base) var(--ease-out), opacity var(--duration-base) var(--ease-out), padding var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out);
+}
+
+.neo-nav.nav-compact .nav-top-bar {
+  max-height: 0;
+  opacity: 0;
+  border-color: transparent;
 }
 
 .nav-ticker-mini {
   width: 100%;
   white-space: nowrap;
-  padding: 5px 0;
+  padding: var(--space-1) 0;
+  overflow: hidden;
 }
 
 .ticker-content-mini {
-  display: inline-block;
+  display: flex;
   animation: tickLeft 15s linear infinite;
   font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: bold;
+  font-size: var(--step--1);
+  font-weight: 500;
+  will-change: transform;
+}
+
+/* JS takes over the transform once the velocity-reactive marquee (script.js)
+   initializes; this just stops the CSS animation from fighting it. No-JS /
+   reduced-motion visitors keep the plain linear crawl above. */
+.ticker-content-mini.js-marquee {
+  animation: none;
 }
 
 .nav-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 40px;
+  padding: var(--space-4) var(--space-7);
   max-width: 1400px;
   margin: 0 auto;
   width: 100%;
+  transition: padding var(--duration-base) var(--ease-out);
+}
+
+.neo-nav.nav-compact .nav-content {
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
 }
 
 .brand {
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: var(--step-1);
   font-weight: 800;
-  color: var(--text-color);
+  color: var(--fg);
   text-decoration: none;
   text-transform: uppercase;
 }
 
 .brand-dot {
-  color: var(--accent-color);
+  color: var(--accent);
 }
 
 .nav-links {
   display: flex;
-  gap: 20px;
+  gap: var(--space-5);
   align-items: center;
 }
 
 .nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 16px;
-  color: var(--text-color);
+  font-weight: 700;
+  font-size: var(--step--1);
+  color: var(--fg);
   text-decoration: none;
   text-transform: uppercase;
-  transition: all 0.2s;
-  padding: 8px 16px;
-  border: 2px solid transparent;
+  letter-spacing: 0.02em;
+  padding: var(--space-2) 0;
 }
 
-.nav-item:hover {
-  border: 2px solid var(--border-color);
-  background: var(--accent-secondary);
-  box-shadow: 3px 3px 0 var(--border-color);
-  transform: translate(-2px, -2px);
+/* DrawSVG-animated underline — signature technique of this nav, not reused
+   elsewhere on the site. Hidden (0-length stroke) until script.js draws it
+   in on hover/focus via DrawSVGPlugin. */
+.nav-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 4px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.nav-underline-path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset var(--duration-fast) var(--ease-out);
+}
+
+/* No-JS / reduced-motion fallback: a plain CSS-transitioned underline on
+   hover/focus. When script.js is active, DrawSVGPlugin sets this same
+   property inline every frame and simply wins over the CSS transition. */
+.nav-item:hover .nav-underline-path,
+.nav-item:focus-visible .nav-underline-path {
+  stroke-dashoffset: 0;
 }
 
 .nav-item.btn-nav {
-  background: var(--accent-color);
-  color: #fff;
-  border: 2px solid var(--border-color);
-  box-shadow: 4px 4px 0 var(--border-color);
+  background: var(--accent);
+  color: var(--accent-fg);
+  border: var(--border-weight) solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-4);
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .nav-item.btn-nav:hover {
-  background: #fff;
-  color: var(--accent-color);
-  box-shadow: 2px 2px 0 var(--border-color);
-  transform: translate(2px, 2px);
+  background: var(--accent-soft);
+  color: var(--accent-fg);
+  box-shadow: var(--shadow-accent);
 }
 
-/* HERO SECTION */
-.neo-hero {
-  padding: 180px 40px 100px;
-  display: flex;
+/* Hamburger toggle — hidden on desktop, shown below the mobile breakpoint */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
   justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 36px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 1600;
 }
 
-.hero-card {
-  background-color: var(--card-bg);
-  border: var(--border-weight) solid var(--border-color);
-  box-shadow: 12px 12px 0px var(--border-color);
-  padding: 60px;
-  max-width: 900px;
-  text-align: center;
+.nav-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--fg);
+  border-radius: 2px;
+  transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+}
+
+.nav-toggle.is-open .nav-toggle-bar:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.nav-toggle.is-open .nav-toggle-bar:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+/* HERO SECTION — scroll-morph */
+.scroll-hero {
+  position: relative;
+  background-color: var(--bg);
+  border-bottom: var(--border-weight) solid var(--border-color);
+}
+
+.scroll-hero-pin {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-image: linear-gradient(var(--accent-secondary) 1px, transparent 1px), linear-gradient(90deg, var(--accent-secondary) 1px, transparent 1px);
-  background-size: 20px 20px;
-  background-color: #fff;
+  justify-content: center;
+  padding: 110px 20px 60px;
+}
+
+.hero-grid-bg {
+  position: absolute;
+  inset: -15%;
+  z-index: 0;
+  background-image: linear-gradient(var(--border-subtle) 1px, transparent 1px), linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.4;
+  will-change: transform;
+}
+
+.hero-accent-shape {
+  position: absolute;
+  z-index: 1;
+  background-color: var(--bg-elevated);
+  border: var(--border-weight) solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--hard-shadow);
+  will-change: transform;
+}
+
+.hero-accent-shape--1 {
+  width: 60px;
+  height: 60px;
+  top: 18%;
+  left: 10%;
+  transform: rotate(12deg);
+}
+
+.hero-accent-shape--2 {
+  width: 44px;
+  height: 44px;
+  bottom: 18%;
+  right: 10%;
+  background-color: var(--accent);
+  border-color: var(--accent);
+  transform: rotate(-15deg);
+}
+
+.hero-parallax-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  will-change: transform;
+}
+
+.hero-morph-svg {
+  width: clamp(140px, 22vw, 260px);
+  height: auto;
+  margin: 20px 0;
+  filter: drop-shadow(var(--shadow-lg));
+}
+
+.hero-morph-svg path {
+  fill: var(--accent);
+  stroke: var(--accent-strong);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.wordmark {
+  display: flex;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: var(--step-5);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--fg);
+  margin-bottom: 20px;
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--fg-muted);
+  opacity: 0.8;
+  animation: scrollCueBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollCueBounce {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-cue {
+    display: none;
+  }
 }
 
 .neo-badge {
-  background-color: var(--accent-color);
-  color: #FFF;
-  font-family: var(--font-display);
-  font-weight: 800;
-  padding: 8px 20px;
+  background-color: var(--bg-elevated);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
   border: var(--border-weight) solid var(--border-color);
-  box-shadow: 4px 4px 0px var(--border-color);
+  box-shadow: var(--shadow-sm);
   display: inline-block;
   margin-bottom: 30px;
-  font-size: 14px;
+  font-size: var(--step--1);
 }
 
 .blink {
   display: inline-block;
   width: 8px;
   height: 8px;
-  background: #FFF;
+  background: var(--accent);
   border-radius: 50%;
   margin-left: 8px;
   animation: blinker 1s step-start infinite;
@@ -190,31 +723,19 @@ body {
   50% { opacity: 0; }
 }
 
-.hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 7vw, 6rem);
-  font-weight: 800;
-  line-height: 1;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-  color: var(--text-color);
-  text-shadow: 4px 4px 0px var(--accent-color);
-}
-
 .hero-text {
-  font-size: 20px;
+  font-size: var(--step-0);
   max-width: 600px;
   margin-bottom: 40px;
-  background: var(--card-bg);
+  color: var(--fg-muted);
   padding: 10px;
   display: inline-block;
-  font-weight: 500;
-  border: 2px solid var(--border-color);
+  font-weight: 400;
 }
 
 .hero-actions {
   display: flex;
-  gap: 20px;
+  gap: var(--space-4);
   flex-wrap: wrap;
   justify-content: center;
 }
@@ -224,40 +745,46 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--card-bg);
-  color: var(--text-color);
+  background-color: var(--bg-elevated);
+  color: var(--fg);
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 16px;
+  font-weight: 700;
+  font-size: var(--step--1);
   text-transform: uppercase;
+  letter-spacing: 0.02em;
   text-decoration: none;
-  padding: 15px 30px;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-md);
   border: var(--border-weight) solid var(--border-color);
   box-shadow: var(--hard-shadow);
-  transition: all 0.15s ease;
+  transition: transform var(--duration-instant) var(--ease-out), box-shadow var(--duration-instant) var(--ease-out), background-color var(--duration-instant) var(--ease-out);
   cursor: pointer;
 }
 
 .neo-btn:hover {
-  transform: translate(2px, 2px);
+  transform: translateY(-2px);
   box-shadow: var(--hard-shadow-hover);
 }
 
 .neo-btn.primary {
-  background-color: var(--accent-color);
-  color: #fff;
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: var(--shadow-accent);
 }
 
 .neo-btn.sm {
-  padding: 10px 20px;
-  font-size: 14px;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--step--1);
 }
 
-/* TICKER MARQUEE */
+/* TICKER MARQUEE — velocity-reactive, see script.js initVelocityMarquees.
+   Base type sits on the neutral tone; accent is used only as a highlight on
+   separators/status tags, never as a solid block of color. */
 .neo-ticker {
-  background-color: var(--border-color);
-  color: var(--card-bg);
-  padding: 15px 0;
+  background-color: var(--bg-elevated);
+  color: var(--fg);
+  padding: var(--space-4) 0;
   border-top: var(--border-weight) solid var(--border-color);
   border-bottom: var(--border-weight) solid var(--border-color);
   overflow: hidden;
@@ -266,16 +793,40 @@ body {
 }
 
 .ticker-content {
-  display: inline-block;
+  display: flex;
   animation: tickLeft 20s linear infinite;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 20px;
+  will-change: transform;
 }
 
-.ticker-content span {
-  padding: 0 10px;
-  color: var(--accent-color);
+.ticker-content.js-marquee {
+  animation: none;
+}
+
+.ticker-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  letter-spacing: 0.01em;
+}
+
+.ticker-word {
+  padding: 0 var(--space-2);
+  color: var(--fg-muted);
+}
+
+.ticker-accent {
+  padding: 0 var(--space-2);
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-content,
+  .ticker-content-mini {
+    animation: none;
+  }
 }
 
 @keyframes tickLeft {
@@ -285,205 +836,683 @@ body {
 
 /* GENERIC SECTION STYLES */
 section {
-  padding: 100px 0;
+  padding: var(--space-9) 0;
   position: relative;
   overflow: hidden;
 }
 
 .neo-heading {
   font-family: var(--font-display);
-  font-size: 48px;
+  font-size: var(--step-3);
   font-weight: 800;
-  margin-bottom: 50px;
+  margin-bottom: var(--space-7);
   text-transform: uppercase;
   display: inline-block;
-  padding: 5px 15px;
-  background-color: var(--text-color);
-  color: var(--card-bg);
-  box-shadow: 8px 8px 0px var(--accent-color);
+  padding: var(--space-1) var(--space-4);
+  background-color: var(--bg-elevated);
+  color: var(--fg);
+  border-radius: var(--radius-md);
   border: var(--border-weight) solid var(--border-color);
+  box-shadow: var(--shadow-accent);
 }
 
-/* ABOUT SECTION */
-.about-card {
-  background-color: var(--card-bg);
-  border: var(--border-weight) solid var(--border-color);
-  box-shadow: var(--hard-shadow);
-  padding: 40px;
-  max-width: 800px;
+/* ---------------------------------------------------------------------------
+   ABOUT SECTION
+   Signature technique: SplitText masked line-reveal on the body copy (lines
+   slide out from behind a clipped edge, staggered, triggered once on scroll-
+   in — not scrubbed, not pinned). Not reused on Projects/Contact/Footer.
+   Big eyebrow/headline size contrast + an abstract graphic that parallaxes
+   opposite the text column as the section scrolls through the viewport.
+--------------------------------------------------------------------------- */
+.about-section {
+  background-color: var(--bg);
 }
 
-.about-card p {
-  font-size: 24px;
-  font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-/* PROJECTS GRID */
-.neo-grid {
+.about-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 40px;
+  grid-template-columns: 1.3fr 1fr;
+  gap: var(--space-8);
+  align-items: center;
 }
 
-.project-card {
+.about-copy {
+  will-change: transform;
+}
+
+.about-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+}
+
+.about-headline {
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--fg);
+  margin-bottom: var(--space-6);
+  max-width: 14ch;
+}
+
+.about-headline-accent {
+  color: var(--accent);
+}
+
+.about-text {
+  font-size: var(--step-1);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--fg-muted);
+  max-width: 46ch;
+}
+
+/* SplitText (mask:'lines') wraps each line in a clipping mask + this inner
+   element; script.js animates yPercent on the inner line via `split.lines`.
+   No explicit styling needed here beyond what SplitText sets inline — this
+   selector exists for future tuning. */
+.about-line {
+  display: block;
+}
+
+.about-keyword {
+  color: var(--accent);
+  font-weight: 600;
+  text-shadow: 0 0 8px var(--accent-glow);
+  animation: aboutKeywordGlow 3.2s ease-in-out infinite;
+}
+
+.about-keyword:hover {
+  text-shadow: 0 0 20px var(--accent-glow);
+}
+
+@keyframes aboutKeywordGlow {
+  0%, 100% { text-shadow: 0 0 6px var(--accent-glow); }
+  50% { text-shadow: 0 0 16px var(--accent-glow); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-keyword {
+    animation: none;
+    text-shadow: 0 0 8px var(--accent-glow);
+  }
+}
+
+.about-graphic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.about-shape {
+  width: clamp(160px, 22vw, 280px);
+  height: auto;
+}
+
+.about-shape path {
+  fill: var(--bg-elevated);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.about-shape circle {
+  fill: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    text-align: center;
+  }
+
+  .about-headline {
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .about-text {
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .about-graphic {
+    order: -1;
+  }
+
+  .about-shape {
+    width: clamp(120px, 40vw, 200px);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   PROJECTS / SELECTED WORKS
+   Signature technique: pinned horizontal scroll. The section pins for the
+   length of the track's overflow while script.js drives the track's x via a
+   scrubbed ScrollTrigger; each card scales/rotates/clip-path-wipes in as it
+   passes through view (containerAnimation-linked triggers), and the accent
+   color rotates per card via --card-accent. CSS below is the safe default —
+   a plain responsive grid, no pin, no clip/scale — script.js adds
+   .projects-track--pinned / .projects-pin.is-pinned to switch it into the
+   horizontal mode; reduced-motion visitors never get those classes.
+--------------------------------------------------------------------------- */
+.projects-section {
+  overflow: visible;
+}
+
+.projects-intro {
+  margin-bottom: var(--space-8);
+}
+
+.projects-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+
+.projects-heading {
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--fg);
+}
+
+.projects-pin {
+  position: relative;
+}
+
+.projects-pin.is-pinned {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Ambient wash behind the pinned track; script.js tweens its background-color
+   to the active card's --card-accent as it becomes centered in view. */
+.projects-glow {
+  position: absolute;
+  inset: -20% -10%;
+  z-index: 0;
+  background: var(--accent);
+  opacity: 0.12;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.projects-track {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-7);
+  width: 100%;
+  padding: 0 var(--space-7);
+}
+
+/* Visible controls for the pinned horizontal scroll — script.js injects this
+   only when the pinned mode is active, so the section has an obvious,
+   discoverable way to navigate instead of relying on scroll alone. */
+.projects-nav {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-6);
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  background: oklch(from var(--bg) l c h / 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: var(--border-weight) solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-5);
+  box-shadow: var(--shadow-md);
+}
+
+.projects-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: var(--border-weight) solid var(--border-color);
+  background: var(--bg-elevated);
+  color: var(--fg);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+}
+
+.projects-nav-btn:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  transform: translateY(-2px);
+}
+
+.projects-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.projects-progress {
+  width: 120px;
+  height: 3px;
+  background: var(--border-subtle);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.projects-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+}
+
+.projects-counter {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--fg-muted);
+  min-width: 6ch;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .projects-nav {
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .projects-progress {
+    width: 70px;
+  }
+}
+
+.projects-track.projects-track--pinned {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  will-change: transform;
+}
+
+.projects-track--pinned .work-card {
+  width: min(80vw, 420px);
+  flex: 0 0 auto;
+}
+
+.work-card {
+  position: relative;
   background-color: var(--card-bg);
   border: var(--border-weight) solid var(--border-color);
+  border-radius: var(--radius-lg);
   box-shadow: var(--hard-shadow);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: all 0.2s ease;
 }
 
-.project-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 10px 10px 0px var(--border-color);
+.work-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--card-accent, var(--accent));
+  z-index: 1;
 }
 
-.card-header {
-  border-bottom: var(--border-weight) solid var(--border-color);
-  padding: 15px 20px;
-  background-color: var(--accent-secondary);
+.work-card-cover {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-elevated);
 }
 
-.project-tag {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 14px;
-  color: var(--text-color);
-  background: transparent;
+.work-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--duration-slow) var(--ease-out);
 }
 
-.card-body {
-  padding: 30px 20px;
-  flex-grow: 1;
-  background-color: var(--card-bg);
+.work-card:hover .work-card-cover img {
+  transform: scale(1.06);
 }
 
-.card-body .project-title {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 800;
-  margin-bottom: 15px;
-  text-transform: uppercase;
-  color: var(--text-color);
-}
-
-.card-body p {
-  font-size: 15px;
-  color: var(--text-color);
-  font-weight: 500;
-}
-
-.card-footer {
-  border-top: var(--border-weight) solid var(--border-color);
-  padding: 20px;
+.work-card-cover--placeholder {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  background-color: var(--card-bg);
+  justify-content: center;
 }
 
-.neo-placeholder {
-  flex: 1;
+.work-card-cover--placeholder svg {
+  width: 60%;
+  height: 60%;
 }
 
-/* CONTACT */
+.work-card-cover--placeholder rect,
+.work-card-cover--placeholder path {
+  fill: none;
+  stroke: var(--card-accent, var(--accent));
+  stroke-width: 2;
+}
+
+.work-card-cover--placeholder circle {
+  fill: var(--card-accent, var(--accent));
+}
+
+.work-card-body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex-grow: 1;
+}
+
+.work-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.work-tag {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--card-accent, var(--accent));
+  border: 1px solid var(--card-accent, var(--accent));
+  border-radius: var(--radius-sm);
+  padding: 2px var(--space-2);
+}
+
+.work-card-title {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 800;
+  color: var(--fg);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.work-card:hover .work-card-title {
+  transform: translateX(6px);
+}
+
+.work-card-blurb {
+  font-size: var(--step--1);
+  color: var(--fg-muted);
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.work-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--card-accent, var(--accent));
+  text-decoration: none;
+  margin-top: var(--space-2);
+}
+
+.work-card-link span {
+  display: inline-block;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.work-card-link:hover span {
+  transform: translateX(4px);
+}
+
+@media (max-width: 768px) {
+  .projects-track--pinned .work-card {
+    width: min(85vw, 320px);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   CONTACT / FOOTER
+   Signature technique: flood-fill headline. A ghost/outline heading is
+   always present (safe default, fully accessible); an accent-filled
+   duplicate is clipped from the bottom up and, on non-reduced-motion, is
+   hidden by script.js then revealed once via clip-path as the section
+   scrolls into view — "flooding" up from below, not scrubbed/pinned/
+   line-masked like any earlier section. Not reused elsewhere.
+--------------------------------------------------------------------------- */
+.contact-section {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+.contact-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.contact-blob {
+  position: absolute;
+  top: 10%;
+  right: 8%;
+  width: min(50vw, 560px);
+  height: min(50vw, 560px);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  opacity: 0.1;
+  filter: blur(60px);
+  animation: contactBlobDrift 26s ease-in-out infinite alternate;
+}
+
+@keyframes contactBlobDrift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-6%, 8%) scale(1.08); }
+  100% { transform: translate(4%, -6%) scale(0.96); }
+}
+
+.contact-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-blob {
+    animation: none;
+  }
+}
+
+.contact-headline-wrap {
+  position: relative;
+  margin-bottom: var(--space-8);
+  z-index: 1;
+}
+
+.contact-headline,
+.contact-headline-fill {
+  font-family: var(--font-display);
+  font-size: var(--step-5);
+  font-weight: 800;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.contact-headline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--border-color);
+}
+
+.contact-headline-fill {
+  position: absolute;
+  inset: 0;
+  color: var(--accent);
+  clip-path: inset(0% 0% 0% 0%);
+}
+
 .contact-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1.5fr 1fr;
-  gap: 40px;
+  gap: var(--space-7);
 }
 
 .neo-form {
   background-color: var(--card-bg);
   border: var(--border-weight) solid var(--border-color);
+  border-radius: var(--radius-lg);
   box-shadow: var(--hard-shadow);
-  padding: 40px;
+  padding: var(--space-7);
   display: flex;
   flex-direction: column;
-  gap: 25px;
+  gap: var(--space-5);
 }
 
 .input-group {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .input-group label {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 16px;
-  background-color: var(--accent-color);
-  color: #fff;
-  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--step--1);
+  color: var(--accent);
   width: fit-content;
-  border: var(--border-weight) solid var(--border-color);
 }
 
 .neo-form input,
 .neo-form textarea {
-  font-family: var(--font-mono);
-  padding: 15px;
+  font-family: var(--font-display);
+  color: var(--fg);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
   border: var(--border-weight) solid var(--border-color);
-  background-color: var(--bg-color);
-  font-size: 16px;
-  transition: all 0.2s;
+  background-color: var(--bg);
+  font-size: var(--step-0);
+  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .neo-form input:focus,
 .neo-form textarea:focus {
   outline: none;
-  background-color: #FFF;
-  box-shadow: 4px 4px 0px var(--accent-color);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-accent);
 }
 
 .contact-info-card {
-  background-color: var(--accent-color);
-  color: #FFF;
+  background-color: var(--bg-elevated);
+  color: var(--fg);
   border: var(--border-weight) solid var(--border-color);
+  border-radius: var(--radius-lg);
   box-shadow: var(--hard-shadow);
-  padding: 40px;
+  padding: var(--space-7);
   height: fit-content;
 }
 
 .contact-info-card h3 {
   font-family: var(--font-display);
-  font-size: 32px;
+  font-size: var(--step-2);
   font-weight: 800;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-4);
+  color: var(--accent);
 }
 
 .contact-info-card p {
-  font-size: 18px;
-  margin-bottom: 30px;
+  font-size: var(--step-0);
+  margin-bottom: var(--space-6);
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
+  color: var(--fg-muted);
 }
 
 .social-links {
   display: flex;
-  gap: 20px;
+  gap: var(--space-4);
   flex-wrap: wrap;
 }
 
-.neo-icon-btn {
-  background-color: var(--card-bg);
-  color: var(--text-color);
+/* Magnetic-hover target (script.js) + a smooth fill sweep on hover, echoing
+   the headline's flood-fill motif at micro-interaction scale. */
+.contact-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--bg);
+  color: var(--fg);
   font-family: var(--font-display);
-  font-weight: 800;
-  padding: 10px 20px;
+  font-weight: 700;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
   text-decoration: none;
   border: var(--border-weight) solid var(--border-color);
-  box-shadow: 4px 4px 0px var(--border-color);
-  transition: all 0.2s;
+  box-shadow: var(--shadow-sm);
+  transition: color var(--duration-base) var(--ease-out), border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
 }
 
-.neo-icon-btn:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px var(--border-color);
+.contact-link-label {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-link-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform var(--duration-base) var(--ease-in-out);
+}
+
+.contact-link:hover,
+.contact-link:focus-visible {
+  color: var(--accent-fg);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-accent);
+}
+
+.contact-link:hover .contact-link-fill,
+.contact-link:focus-visible .contact-link-fill {
+  transform: scaleY(1);
+}
+
+.site-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--space-9);
+  padding-top: var(--space-5);
+  border-top: var(--border-weight) solid var(--border-color);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--fg-muted);
 }
 
 /* ANIMATIONS */
@@ -499,9 +1528,9 @@ section {
 }
 
 @keyframes pulse {
-  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(227, 100, 20, 0.7); }
-  50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(227, 100, 20, 0); }
-  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(227, 100, 20, 0); }
+  0% { transform: scale(1); box-shadow: 0 0 0 0 oklch(70% 0.19 45 / 0.5); }
+  50% { transform: scale(1.03); box-shadow: 0 0 0 10px oklch(70% 0.19 45 / 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 oklch(70% 0.19 45 / 0); }
 }
 
 .pop-in {
@@ -528,39 +1557,61 @@ section {
 }
 
 @media (max-width: 768px) {
-  .neo-hero {
-    padding: 150px 20px 60px;
+  .scroll-hero-pin {
+    padding: 130px 20px 50px;
   }
-  
-  .hero-card {
-    padding: 30px 20px;
-  }
-  
-  .neo-container {
-    padding: 0 20px;
-  }
-  
-  .hero-title {
-    font-size: clamp(2.5rem, 10vw, 4rem);
-  }
-}
 
-@media (max-width: 600px) {
-  .nav-content {
+  .hero-morph-svg {
+    width: clamp(110px, 30vw, 180px);
+    margin: 12px 0;
+  }
+
+  .hero-accent-shape--1 {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hero-accent-shape--2 {
+    width: 28px;
+    height: 28px;
+  }
+
+  .neo-container {
+    padding: 0 var(--space-5);
+  }
+
+  /* Fullscreen mobile menu — hamburger toggle + staggered link reveal
+     (handled by script.js) instead of the old inline-wrap nav-links row. */
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    background: var(--bg);
     flex-direction: column;
-    gap: 10px;
-  }
-  
-  .neo-nav .nav-links {
-    width: 100%;
     justify-content: center;
+    align-items: center;
+    gap: var(--space-6);
   }
-  
+
+  .nav-links.mobile-open {
+    display: flex;
+  }
+
+  .nav-links .nav-item {
+    font-size: var(--step-2);
+    padding: var(--space-2) var(--space-4);
+  }
+
   .hero-actions {
     flex-direction: column;
     width: 100%;
   }
-  
+
   .hero-actions .neo-btn {
     width: 100%;
   }
