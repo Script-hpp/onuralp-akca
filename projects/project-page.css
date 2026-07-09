@@ -1,2 +1,488 @@
-/* This file is intentionally blank. 
-All project page styling has been absorbed into the core Neo-Brutalist style.css to maintain a monolithic design system. */
+/* ---------------------------------------------------------------------------
+   PROJECT DETAIL PAGE TEMPLATE
+   Shared component system for /projects/*.html — built entirely on the main
+   site's design tokens (style.css :root), no page-local palette or motion
+   setup. Every project page loads this file + the same GSAP/Lenis CDN
+   scripts + script.js as index.html, so the shared `motion` foundation
+   (plugins, matchMedia breakpoints, Lenis<->ScrollTrigger sync) is reused
+   verbatim — see projects/project-page.js for the section animations.
+
+   Sections, each with a distinct signature reveal (never repeated on an
+   adjacent section of the same page):
+     - .project-hero        — category fade-in, SplitText title char-stagger
+     - .neo-ticker           — the homepage's velocity-reactive marquee, reused
+     - .features-section     — DrawSVG vertical line + directional stagger
+     - .gallery-section      — clip-path wipe + tilt/zoom (optional section)
+     - .challenges-section   — masked solution reveal + status stamp/fade
+--------------------------------------------------------------------------- */
+
+/* ---- Project hero ---- */
+.project-hero {
+  position: relative;
+  padding: 150px 20px 80px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--bg);
+  border-bottom: var(--border-weight) solid var(--border-color);
+  overflow: hidden;
+}
+
+.project-hero-media {
+  width: 100%;
+  max-width: 720px;
+  margin-bottom: var(--space-6);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: var(--border-weight) solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  will-change: transform;
+}
+
+.project-hero-media img,
+.project-hero-media video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.project-category {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--space-4);
+}
+
+.project-title {
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--fg);
+  text-transform: uppercase;
+  max-width: 100%;
+  margin-bottom: var(--space-5);
+}
+
+/* SplitText (type:'chars') target — script.js splits .project-title into
+   this wrapper class per char for the stagger reveal. No styling needed
+   beyond what SplitText applies inline; selector kept for future tuning. */
+.project-title .char {
+  display: inline-block;
+}
+
+.project-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.project-funfact {
+  font-style: italic;
+  font-size: var(--step--1);
+  color: var(--fg-muted);
+  max-width: 52ch;
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 600px) {
+  .project-hero {
+    padding: 130px 20px 60px;
+  }
+
+  /* Long compound titles (e.g. "Online-Controlled") can still wrap
+     mid-word at step-4 on very narrow screens; step-3 comfortably fits. */
+  .project-title {
+    font-size: var(--step-3);
+  }
+}
+
+/* ---- Generic section heading — plain large typo, no boxed pill.
+   Replaces .neo-heading (the accent-glow pill) specifically for project
+   detail pages, per the "remove the outlined boxes" instruction. ---- */
+.section-heading {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--fg);
+  margin-bottom: var(--space-7);
+}
+
+/* ---------------------------------------------------------------------------
+   KEY FEATURES — vertical DrawSVG line + directional stagger (label from
+   the side, text from below). Adapts to any feature count via JS.
+--------------------------------------------------------------------------- */
+.features-section {
+  background-color: var(--bg);
+}
+
+.features-line-wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: var(--space-6);
+}
+
+/* Always-visible dim track — pure CSS, zero JS dependency. This alone is
+   the complete reduced-motion/no-JS end-state ("line gezeichnet"); the
+   accent SVG below is layered on top purely as a progressive enhancement. */
+.features-line-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 11px;
+  width: 2px;
+  background: var(--border-subtle);
+}
+
+.features-line-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 100%;
+  overflow: visible;
+}
+
+.features-line-path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.features-list {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.feature-item {
+  display: grid;
+  grid-template-columns: minmax(120px, 200px) 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.feature-label {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-top: 4px;
+}
+
+.feature-title {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 800;
+  color: var(--fg);
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+.feature-text {
+  font-size: var(--step-0);
+  color: var(--fg-muted);
+  line-height: 1.6;
+  max-width: 60ch;
+}
+
+.feature-bullets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+  list-style: none;
+}
+
+.feature-bullet {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--fg);
+  padding-left: var(--space-3);
+  position: relative;
+}
+
+.feature-bullet::before {
+  content: '+';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .features-line-wrap {
+    grid-template-columns: 16px 1fr;
+    gap: var(--space-4);
+  }
+
+  .features-line-svg {
+    width: 16px;
+  }
+
+  .feature-item {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   GALLERY — clip-path wipe + scale-in reveal; video autoplay only in view
+   (IntersectionObserver, muted/loop); image tilt/zoom via
+   micro-interactions.js. Entire section is omitted from markup on pages
+   with no media (no empty placeholder).
+--------------------------------------------------------------------------- */
+.gallery-section {
+  background-color: var(--bg-elevated);
+}
+
+.gallery-group {
+  margin-bottom: var(--space-8);
+}
+
+.gallery-group:last-child {
+  margin-bottom: 0;
+}
+
+.gallery-group-heading {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--space-5);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-6);
+}
+
+.gallery-item {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: var(--border-weight) solid var(--border-color);
+  box-shadow: var(--hard-shadow);
+  background: var(--card-bg);
+}
+
+.gallery-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.gallery-media img,
+.gallery-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--duration-slow) var(--ease-out);
+  will-change: transform;
+}
+
+.gallery-media img {
+  cursor: zoom-in;
+}
+
+.gallery-media iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.gallery-media--embed {
+  aspect-ratio: 16 / 9;
+}
+
+.gallery-caption {
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--fg-muted);
+  border-top: var(--border-weight) solid var(--border-color);
+}
+
+/* ---- Gallery lightbox ----
+   object-fit: cover crops every gallery tile to a fixed 16:10 frame — with
+   only one or two images in a gallery there's otherwise no way to see them
+   uncropped or larger. Click opens this full-viewport overlay instead. */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-7);
+  background: oklch(10% 0.004 285 / 0.9);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transform: scale(0.96);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.lightbox.is-open .lightbox-img {
+  transform: scale(1);
+}
+
+.lightbox-close {
+  position: fixed;
+  top: var(--space-5);
+  right: var(--space-5);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: var(--border-weight) solid var(--border-color);
+  background: var(--bg-elevated);
+  color: var(--fg);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox,
+  .lightbox-img {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   CHALLENGES — problem always visible, solution masked until scrolled into
+   view (mirrors the reveal metaphor, not a copy of it: horizontal mask here
+   vs. About's line-mask). Status badge is data-driven via [data-status].
+   Multiple .challenges-section groups per page are supported (e.g. platform-
+   specific challenge sets) — each just repeats this same block.
+--------------------------------------------------------------------------- */
+.challenges-section {
+  background-color: var(--bg);
+}
+
+.challenges-section + .challenges-section {
+  padding-top: 0;
+}
+
+.challenges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-6);
+}
+
+.challenge-card {
+  position: relative;
+  background: var(--card-bg);
+  border: var(--border-weight) solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--hard-shadow);
+  padding: var(--space-6);
+  overflow: hidden;
+}
+
+.challenge-title {
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--fg);
+  margin-bottom: var(--space-4);
+  padding-right: var(--space-8);
+}
+
+.challenge-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--fg-muted);
+  margin-bottom: var(--space-1);
+}
+
+.challenge-problem {
+  margin-bottom: var(--space-5);
+}
+
+.challenge-problem p {
+  color: var(--fg-muted);
+  font-size: var(--step--1);
+  line-height: 1.6;
+}
+
+.challenge-solution-wrap {
+  overflow: hidden;
+}
+
+.challenge-solution p {
+  color: var(--fg);
+  font-size: var(--step--1);
+  line-height: 1.6;
+}
+
+.challenge-solution .challenge-kicker {
+  color: var(--accent);
+}
+
+.challenge-status {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid currentColor;
+}
+
+.challenge-card[data-status="solved"] .challenge-status {
+  color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.challenge-card[data-status="endured"] .challenge-status {
+  color: var(--fg-muted);
+  opacity: 0.8;
+}
+
+/* ---- Back-to-projects link ---- */
+.project-back-link {
+  text-align: center;
+  padding: var(--space-8) 0;
+}

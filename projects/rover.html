@@ -24,7 +24,6 @@
   <link rel="stylesheet" href="/projects/project-page.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="icon" href="/favicon.ico">
 </head>
 <body>
@@ -32,136 +31,186 @@
   <div class="page-transition-overlay" aria-hidden="true"></div>
 
   <nav class="neo-nav">
-    <div class="nav-top-bar">
-      <div class="nav-ticker-mini">
-        <div class="ticker-content-mini">
-          <span>SYSTEM [ONLINE] ✦ ROVER TELEMETRY ✦ UTC+2 ✦ </span>
-          <span>SYSTEM [ONLINE] ✦ ROVER TELEMETRY ✦ UTC+2 ✦ </span>
-          <span>SYSTEM [ONLINE] ✦ ROVER TELEMETRY ✦ UTC+2 ✦ </span>
-          <span>SYSTEM [ONLINE] ✦ ROVER TELEMETRY ✦ UTC+2 ✦ </span>
-        </div>
-      </div>
-    </div>
     <div class="nav-content">
       <a href="/" class="brand">akca<span class="brand-dot">.</span>dev</a>
       <div class="nav-links">
-        <a href="/#about" class="nav-item">About</a>
-        <a href="/#projects" class="nav-item">Projects</a>
+        <a href="/#about" class="nav-item">
+          <span class="nav-item-label">About</span>
+          <svg class="nav-underline" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="nav-underline-path" d="M0,2 L100,2"></path>
+          </svg>
+        </a>
+        <a href="/#projects" class="nav-item">
+          <span class="nav-item-label">Projects</span>
+          <svg class="nav-underline" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="nav-underline-path" d="M0,2 L100,2"></path>
+          </svg>
+        </a>
       </div>
     </div>
   </nav>
 
   <main>
-    <header class="neo-hero" style="padding-bottom: 50px;">
-      <div class="hero-card slide-up">
-        <div class="neo-badge slide-up delay-1">ROBOTICS & IOT</div>
-        <h1 class="hero-title slide-up delay-2" style="font-size: clamp(2.5rem, 5vw, 4rem);">ONLINE-CONTROLLED<br>ROVER</h1>
-        <p class="hero-text slide-up delay-3">Advanced robotics project featuring remote control, live video streaming, and omnidirectional movement.</p>
-        <div class="hero-actions slide-up delay-4">
-          <a href="https://hks26.tech/rover" target="_blank" class="neo-btn primary">Live Demo &rarr;</a>
-          <a href="/#projects" class="neo-btn">Back to Projects</a>
-        </div>
+    <header class="project-hero">
+      <span class="project-category">Robotics &amp; IoT</span>
+      <h1 class="project-title">Online-Controlled <br>Rover</h1>
+      <p class="hero-text">Advanced robotics project featuring remote control, live video streaming, and omnidirectional movement.</p>
+      <div class="hero-actions">
+        <a href="https://hks26.tech/rover" target="_blank" class="neo-btn primary">Live Demo <span aria-hidden="true">&rarr;</span></a>
+        <a href="/#projects" class="neo-btn">Back to Projects</a>
       </div>
     </header>
 
-    <div class="neo-ticker">
-      <div class="ticker-content">
-        <span>ROBOTICS ✦ IOT ✦ NODE.JS ✦ MQTT ✦ ESP32 ✦ WEBSOCKETS ✦ ROBOTICS ✦ IOT ✦ NODE.JS ✦ MQTT ✦ ESP32 ✦ WEBSOCKETS ✦ </span>
+    <div class="neo-ticker" aria-hidden="true">
+      <div class="ticker-content" id="skillsTicker">
+        <span class="ticker-group">
+          <span class="ticker-word">ROBOTICS</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">IOT</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">NODE.JS</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">MQTT</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">ESP32</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">WEBSOCKETS</span><span class="ticker-accent">✦</span>
+        </span>
+        <span class="ticker-group">
+          <span class="ticker-word">ROBOTICS</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">IOT</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">NODE.JS</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">MQTT</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">ESP32</span><span class="ticker-accent">✦</span>
+          <span class="ticker-word">WEBSOCKETS</span><span class="ticker-accent">✦</span>
+        </span>
       </div>
     </div>
 
-    <!-- FEATURES -->
-    <section class="neo-about" id="features">
+    <section class="features-section" id="features">
       <div class="neo-container">
-        <h2 class="neo-heading pop-in">KEY FEATURES</h2>
-        
-        <div class="neo-grid">
-           <!-- Card 1 -->
-           <article class="project-card slide-up">
-              <div class="card-header"><span class="project-tag">INTERFACE</span></div>
-              <div class="card-body">
-                 <h3 class="project-title">INTUITIVE CONTROLS</h3>
-                 <p>Web-based interface with keyboard and gamepad support for precise movement.</p>
-                 <br>
-                 <p><strong>+</strong> WASD controls</p>
-                 <p><strong>+</strong> Xbox controller support</p>
-              </div>
-           </article>
+        <h2 class="section-heading">Key Features</h2>
 
-           <!-- Card 2 -->
-           <article class="project-card slide-up delay-1">
-              <div class="card-header"><span class="project-tag">HARDWARE</span></div>
-              <div class="card-body">
-                 <h3 class="project-title">LIVE VIDEO STREAM</h3>
-                 <p>Real-time HD video streaming using ESP32-CAM camera.</p>
+        <div class="features-line-wrap">
+          <div class="features-line-track" aria-hidden="true"></div>
+          <svg class="features-line-svg" aria-hidden="true" focusable="false">
+            <path class="features-line-path"></path>
+          </svg>
+
+          <div class="features-list">
+            <article class="feature-item">
+              <span class="feature-label">Interface</span>
+              <div>
+                <h3 class="feature-title">Intuitive Controls</h3>
+                <p class="feature-text">Web-based interface with keyboard and gamepad support for precise movement.</p>
+                <ul class="feature-bullets">
+                  <li class="feature-bullet">WASD controls</li>
+                  <li class="feature-bullet">Xbox controller</li>
+                </ul>
               </div>
-           </article>
-           
-           <!-- Card 3 -->
-           <article class="project-card slide-up delay-2">
-              <div class="card-header"><span class="project-tag">NETWORK</span></div>
-              <div class="card-body">
-                 <h3 class="project-title">CONNECTIVITY</h3>
-                 <p>WebSocket connection mapping directly to MQTT over Mosquitto.</p>
+            </article>
+
+            <article class="feature-item">
+              <span class="feature-label">Hardware</span>
+              <div>
+                <h3 class="feature-title">Live Video Stream</h3>
+                <p class="feature-text">Real-time HD video streaming using an ESP32-CAM camera.</p>
               </div>
-           </article>
+            </article>
+
+            <article class="feature-item">
+              <span class="feature-label">Network</span>
+              <div>
+                <h3 class="feature-title">Connectivity</h3>
+                <p class="feature-text">WebSocket connection mapping directly to MQTT over Mosquitto.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- GALLERY -->
-    <section class="neo-projects" style="padding-top: 0;">
+    <section class="gallery-section" id="gallery">
       <div class="neo-container">
-        <h2 class="neo-heading pop-in">GALLERY</h2>
-        <div class="neo-form slide-up" style="padding: 20px;">
-           <video controls poster="/images/rover/thumbnail.png" style="width: 100%; border: var(--border-weight) solid var(--border-color); background: #000;">
-              <source src="/images/rover/rover.mp4" type="video/mp4">
-           </video>
+        <h2 class="section-heading">Gallery</h2>
+        <div class="gallery-group">
+          <div class="gallery-grid">
+            <div class="gallery-item">
+              <div class="gallery-media">
+                <video poster="/images/rover/thumbnail.png" muted loop playsinline preload="metadata">
+                  <source src="/images/rover/rover.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="gallery-caption">Live control &amp; camera feed</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CHALLENGES -->
-    <section class="neo-contact" style="padding-top: 0;">
+    <section class="challenges-section" id="challenges">
       <div class="neo-container">
-        <h2 class="neo-heading pop-in">CHALLENGES</h2>
-        <div class="neo-grid">
-           
-           <article class="project-card slide-up">
-              <div class="card-header" style="background-color: var(--accent-color);"><span class="project-tag" style="color: #fff;">SOLVED</span></div>
-              <div class="card-body">
-                 <h3 class="project-title" style="font-size: 20px;">MOTORS RANDOM STOP</h3>
-                 <p style="background: var(--bg-color); padding: 10px; border: 2px solid var(--border-color); border-bottom: none;"><strong>PROBLEM:</strong> Voltage drops when Arduino powered via USB.</p>
-                 <p style="background: var(--accent-secondary); padding: 10px; border: 2px solid var(--border-color);"><strong>SOLUTION:</strong> Dedicated external power supply.</p>
-              </div>
-           </article>
+        <h2 class="section-heading">Challenges</h2>
+        <div class="challenges-grid">
 
-           <article class="project-card slide-up delay-1">
-              <div class="card-header" style="background-color: var(--accent-color);"><span class="project-tag" style="color: #fff;">SOLVED</span></div>
-              <div class="card-body">
-                 <h3 class="project-title" style="font-size: 20px;">MQTT HOTSPOT ONLY</h3>
-                 <p style="background: var(--bg-color); padding: 10px; border: 2px solid var(--border-color); border-bottom: none;"><strong>PROBLEM:</strong> Routers block default port 1883.</p>
-                 <p style="background: var(--accent-secondary); padding: 10px; border: 2px solid var(--border-color);"><strong>SOLUTION:</strong> NGINX reverse proxy on port 443.</p>
+          <article class="challenge-card" data-status="solved">
+            <span class="challenge-status">Solved</span>
+            <h3 class="challenge-title">Motors Random Stop</h3>
+            <div class="challenge-problem">
+              <span class="challenge-kicker">Problem</span>
+              <p>Voltage drops when the Arduino was powered via USB.</p>
+            </div>
+            <div class="challenge-solution-wrap">
+              <div class="challenge-solution">
+                <span class="challenge-kicker">Solution</span>
+                <p>Dedicated external power supply.</p>
               </div>
-           </article>
+            </div>
+          </article>
 
-           <article class="project-card slide-up delay-2">
-              <div class="card-header" style="background-color: var(--accent-color);"><span class="project-tag" style="color: #fff;">SOLVED</span></div>
-              <div class="card-body">
-                 <h3 class="project-title" style="font-size: 20px;">WSS MQTT BROWSER</h3>
-                 <p style="background: var(--bg-color); padding: 10px; border: 2px solid var(--border-color); border-bottom: none;"><strong>PROBLEM:</strong> Browsers require MQTT over WSS.</p>
-                 <p style="background: var(--accent-secondary); padding: 10px; border: 2px solid var(--border-color);"><strong>SOLUTION:</strong> WSS on port 9001 routed through NGINX.</p>
+          <article class="challenge-card" data-status="solved">
+            <span class="challenge-status">Solved</span>
+            <h3 class="challenge-title">MQTT Hotspot Only</h3>
+            <div class="challenge-problem">
+              <span class="challenge-kicker">Problem</span>
+              <p>Routers block the default port 1883.</p>
+            </div>
+            <div class="challenge-solution-wrap">
+              <div class="challenge-solution">
+                <span class="challenge-kicker">Solution</span>
+                <p>NGINX reverse proxy on port 443.</p>
               </div>
-           </article>
+            </div>
+          </article>
+
+          <article class="challenge-card" data-status="solved">
+            <span class="challenge-status">Solved</span>
+            <h3 class="challenge-title">WSS MQTT in Browser</h3>
+            <div class="challenge-problem">
+              <span class="challenge-kicker">Problem</span>
+              <p>Browsers require MQTT over WSS.</p>
+            </div>
+            <div class="challenge-solution-wrap">
+              <div class="challenge-solution">
+                <span class="challenge-kicker">Solution</span>
+                <p>WSS on port 9001 routed through NGINX.</p>
+              </div>
+            </div>
+          </article>
 
         </div>
       </div>
     </section>
 
+    <div class="project-back-link">
+      <a href="/#projects" class="neo-btn">&larr; Back to Projects</a>
+    </div>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/MorphSVGPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/DrawSVGPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1/dist/lenis.min.js"></script>
   <script src="/page-transitions.js"></script>
   <script src="/micro-interactions.js"></script>
   <script src="/script.js"></script>
+  <script src="/projects/project-page.js"></script>
 </body>
 </html>

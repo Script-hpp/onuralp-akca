@@ -2,21 +2,24 @@
 // Global micro-interactions — loaded on every page/route of the site
 // ---------------------------------------------------------------------------
 // A thin, deliberately sparse layer: custom cursor (dot + lagging follower),
-// magnetic pull on primary buttons (fill-sweep itself is plain CSS), and a
-// subtle 3D tilt-to-cursor on a couple of image/card surfaces. Vanilla JS,
-// no GSAP dependency — this runs identically on project-detail pages, which
-// don't load GSAP at all. Disabled outright on touch/coarse-pointer devices
-// and prefers-reduced-motion; each piece degrades to "just do nothing" if
-// its target elements aren't present on a given page.
+// magnetic pull on buttons (fill-sweep itself is plain CSS), and a subtle 3D
+// tilt-to-cursor on a couple of image/card surfaces. Vanilla JS, no GSAP
+// dependency of its own — runs the same way whether or not a given page
+// happens to load GSAP too. Disabled outright on touch/coarse-pointer
+// devices and prefers-reduced-motion; each piece degrades to "just do
+// nothing" if its target elements aren't present on a given page.
 (function initMicroInteractions() {
   const coarsePointer = window.matchMedia && matchMedia('(hover: none), (pointer: coarse)').matches;
   const reducedMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (coarsePointer || reducedMotion) return;
 
   initCustomCursor();
-  initMagneticButtons('.neo-btn.primary', 0.25);
+  // .primary everywhere, plus every hero CTA on project detail pages
+  // (including the plain "Back to Projects" secondary link).
+  initMagneticButtons('.neo-btn.primary, .project-hero .neo-btn', 0.25);
   initTilt('.work-card-cover', 7);
   initTilt('.about-shape', 6);
+  initTilt('.gallery-media img', 6);
 
   // -------------------------------------------------------------------------
   // Custom cursor — small dot tracks exactly, a larger follower lags behind

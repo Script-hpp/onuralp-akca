@@ -33,22 +33,6 @@
   </div>
 
   <nav class="neo-nav">
-    <div class="nav-top-bar" aria-hidden="true">
-      <div class="nav-ticker-mini">
-        <div class="ticker-content-mini" id="statusTicker">
-          <span class="ticker-group">
-            <span class="ticker-word">SYSTEM <span class="ticker-accent">[ONLINE]</span></span><span class="ticker-accent">✦</span>
-            <span class="ticker-word">AVAILABLE FOR OPPORTUNITIES</span><span class="ticker-accent">✦</span>
-            <span class="ticker-word">UTC+2</span><span class="ticker-accent">✦</span>
-          </span>
-          <span class="ticker-group">
-            <span class="ticker-word">SYSTEM <span class="ticker-accent">[ONLINE]</span></span><span class="ticker-accent">✦</span>
-            <span class="ticker-word">AVAILABLE FOR OPPORTUNITIES</span><span class="ticker-accent">✦</span>
-            <span class="ticker-word">UTC+2</span><span class="ticker-accent">✦</span>
-          </span>
-        </div>
-      </div>
-    </div>
     <div class="nav-content">
       <a href="#" class="brand">akca<span class="brand-dot">.</span>dev</a>
 
@@ -60,6 +44,12 @@
       <div class="nav-links" id="navLinks">
         <a href="#about" class="nav-item">
           <span class="nav-item-label">About</span>
+          <svg class="nav-underline" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="nav-underline-path" d="M0,2 L100,2"></path>
+          </svg>
+        </a>
+        <a href="#experience" class="nav-item">
+          <span class="nav-item-label">Experience</span>
           <svg class="nav-underline" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <path class="nav-underline-path" d="M0,2 L100,2"></path>
           </svg>
@@ -143,96 +133,191 @@
       </div>
     </section>
 
+    <section class="experience-section" id="experience">
+      <div class="neo-container experience-intro">
+        <span class="experience-eyebrow">Experience</span>
+        <h2 class="experience-heading">Where I've<br>built things.</h2>
+      </div>
+
+      <div class="neo-container">
+        <div class="experience-timeline" id="experienceTimeline">
+          <svg class="experience-line-svg" id="experienceLineSvg" aria-hidden="true" focusable="false">
+            <path class="experience-line-path" id="experienceLinePath"></path>
+          </svg>
+
+          <ol class="experience-list">
+            <li class="experience-item experience-item--upcoming" data-side="right" style="--card-accent: var(--card-accent-1);">
+              <span class="experience-node" aria-hidden="true"><span class="experience-node-fill"></span></span>
+              <div class="experience-card">
+                <div class="experience-card-header">
+                  <span class="experience-logo-chip">
+                    <img class="experience-logo" src="images/experience/bundesbank-logo.svg" alt="Deutsche Bundesbank">
+                  </span>
+                  <div class="experience-card-heading">
+                    <span class="experience-period experience-period--upcoming">Upcoming</span>
+                    <h3 class="experience-org">Deutsche Bundesbank</h3>
+                  </div>
+                </div>
+                <p class="experience-role">Dual Student, Applied Computer Science</p>
+                <p class="experience-desc">Starting October 2026 — a dual degree combining Applied Computer Science with hands-on work at Germany's central bank.</p>
+              </div>
+            </li>
+
+            <li class="experience-item" data-side="left" style="--card-accent: var(--card-accent-2);">
+              <span class="experience-node" aria-hidden="true"><span class="experience-node-fill"></span></span>
+              <div class="experience-card">
+                <div class="experience-card-header">
+                  <span class="experience-logo-chip">
+                    <img class="experience-logo" src="images/experience/imi-logo.png" alt="Institut für Medizininformatik">
+                  </span>
+                  <div class="experience-card-heading">
+                    <span class="experience-period">Feb – Jul 2026</span>
+                    <h3 class="experience-org">Universitätsklinikum Frankfurt</h3>
+                  </div>
+                </div>
+                <p class="experience-role">Software Engineer, Institute of Medical Informatics</p>
+                <p class="experience-desc">Built a web app for server administration — an overview and management layer for the institute's servers, with user assignment and integration into the existing Ansible infrastructure. Part-time, alongside finishing school.</p>
+              </div>
+            </li>
+
+            <li class="experience-item" data-side="right" style="--card-accent: var(--card-accent-3);">
+              <span class="experience-node" aria-hidden="true"><span class="experience-node-fill"></span></span>
+              <div class="experience-card">
+                <div class="experience-card-header">
+                  <span class="experience-logo-chip">
+                    <img class="experience-logo" src="images/experience/scuderia-logo.png" alt="Scuderia Mensa">
+                  </span>
+                  <div class="experience-card-heading">
+                    <span class="experience-period experience-period--volunteer">Volunteer</span>
+                    <h3 class="experience-org">Scuderia Mensa</h3>
+                  </div>
+                </div>
+                <p class="experience-role">HMI Design &amp; Programming, Formula Student Team</p>
+                <p class="experience-desc">Designed and programmed the steering-wheel display that shows live vehicle data to the driver during runs.</p>
+                <button type="button" class="experience-gallery-trigger" data-gallery="scuderia" aria-label="View HMI screen photos">
+                  <img src="images/scuderia/hmi-first.png" alt="HMI steering-wheel display">
+                  <span class="experience-gallery-count">1 / 2</span>
+                </button>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
     <section class="projects-section" id="projects">
       <div class="neo-container projects-intro">
         <span class="projects-eyebrow">Selected Works</span>
         <h2 class="projects-heading">Things I've<br>shipped.</h2>
       </div>
 
-      <div class="projects-pin" id="projectsPin">
-        <div class="projects-track" id="projectsTrack">
+      <div class="projects-stack" id="projectsPin">
 
-          <article class="work-card" style="--card-accent: var(--accent);">
+        <article class="work-card" data-stack-index="0">
+          <div class="work-card-surface">
             <div class="work-card-cover">
-              <img src="images/main/hero.png" alt="NOWTT app interface" loading="lazy">
+              <div class="work-card-cover-zoom">
+                <img src="images/main/hero.png" alt="NOWTT app interface" loading="lazy">
+              </div>
             </div>
+            <div class="work-card-scrim" aria-hidden="true"></div>
             <div class="work-card-body">
               <div class="work-card-tags">
                 <span class="work-tag">React Native</span>
                 <span class="work-tag">Node.js</span>
               </div>
-              <h3 class="work-card-title">NOWTT</h3>
+              <h3 class="work-card-title"><span class="work-card-title-inner">NOWTT</span></h3>
               <p class="work-card-blurb">A polished, cross-platform mobile hub for students — interactive timetable, homework tracking, smart notifications.</p>
               <a href="projects/nowtt.html" class="work-card-link">View Case Study <span aria-hidden="true">&rarr;</span></a>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="work-card" style="--card-accent: oklch(from var(--accent) l c calc(h + 55));">
+        <article class="work-card" data-stack-index="1">
+          <div class="work-card-surface">
             <div class="work-card-cover">
-              <img src="images/rover/thumbnail.png" alt="Online-controlled rover" loading="lazy">
+              <div class="work-card-cover-zoom">
+                <img src="images/rover/thumbnail.png" alt="Online-controlled rover" loading="lazy">
+              </div>
             </div>
+            <div class="work-card-scrim" aria-hidden="true"></div>
             <div class="work-card-body">
               <div class="work-card-tags">
                 <span class="work-tag">Arduino</span>
                 <span class="work-tag">ESP32</span>
                 <span class="work-tag">MQTT</span>
               </div>
-              <h3 class="work-card-title">Online-Controlled Rover</h3>
+              <h3 class="work-card-title"><span class="work-card-title-inner">Online-Controlled Rover</span></h3>
               <p class="work-card-blurb">Remotely operated rover with live video streaming and controller support, built on Arduino, ESP32, MQTT and Node.js.</p>
               <a href="projects/rover.html" class="work-card-link">View Project <span aria-hidden="true">&rarr;</span></a>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="work-card" style="--card-accent: oklch(from var(--accent) l c calc(h + 110));">
+        <article class="work-card" data-stack-index="2">
+          <div class="work-card-surface">
             <div class="work-card-cover">
-              <img src="images/tickets/example_ticket.png" alt="Football ticket system interface" loading="lazy">
+              <div class="work-card-cover-zoom">
+                <img src="images/tickets/example_ticket.png" alt="Football ticket system interface" loading="lazy">
+              </div>
             </div>
+            <div class="work-card-scrim" aria-hidden="true"></div>
             <div class="work-card-body">
               <div class="work-card-tags">
                 <span class="work-tag">Node.js</span>
                 <span class="work-tag">Webhooks</span>
               </div>
-              <h3 class="work-card-title">Football Ticket System</h3>
+              <h3 class="work-card-title"><span class="work-card-title-inner">Football Ticket System</span></h3>
               <p class="work-card-blurb">Comprehensive online ticketing platform for our football club, with an integrated Ko-Fi payment webhook flow.</p>
               <a href="projects/ticket-shop.html" class="work-card-link">View Project <span aria-hidden="true">&rarr;</span></a>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="work-card" style="--card-accent: oklch(from var(--accent) l c calc(h - 55));">
+        <article class="work-card" data-stack-index="3">
+          <div class="work-card-surface">
             <div class="work-card-cover">
-              <img src="images/game/environment.png" alt="CRR:ZR game environment" loading="lazy">
+              <div class="work-card-cover-zoom">
+                <img src="images/game/environment.png" alt="CRR:ZR game environment" loading="lazy">
+              </div>
             </div>
+            <div class="work-card-scrim" aria-hidden="true"></div>
             <div class="work-card-body">
               <div class="work-card-tags">
                 <span class="work-tag">Godot</span>
                 <span class="work-tag">GDScript</span>
               </div>
-              <h3 class="work-card-title">CRR:ZR</h3>
+              <h3 class="work-card-title"><span class="work-card-title-inner">CRR:ZR</span></h3>
               <p class="work-card-blurb">A wave-based zombie horror FPS made with Godot, inspired by the Call of Duty Zombies franchise.</p>
               <a href="projects/crrzr.html" class="work-card-link">View Project <span aria-hidden="true">&rarr;</span></a>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="work-card" style="--card-accent: oklch(from var(--accent) l c calc(h + 165));">
+        <article class="work-card" data-stack-index="4">
+          <div class="work-card-surface">
             <div class="work-card-cover work-card-cover--placeholder">
-              <svg viewBox="0 0 200 140" aria-hidden="true" focusable="false">
-                <rect x="20" y="15" width="160" height="110" rx="6"></rect>
-                <path d="M20,95 L70,55 L105,80 L140,45 L180,75"></path>
-                <circle cx="100" cy="70" r="5"></circle>
-              </svg>
+              <div class="work-card-cover-zoom">
+                <svg viewBox="0 0 200 140" aria-hidden="true" focusable="false">
+                  <rect x="20" y="15" width="160" height="110" rx="6"></rect>
+                  <path d="M20,95 L70,55 L105,80 L140,45 L180,75"></path>
+                  <circle cx="100" cy="70" r="5"></circle>
+                </svg>
+              </div>
             </div>
+            <div class="work-card-scrim" aria-hidden="true"></div>
             <div class="work-card-body">
               <div class="work-card-tags">
                 <span class="work-tag">Python</span>
                 <span class="work-tag">Computer Vision</span>
               </div>
-              <h3 class="work-card-title">Material Recognizer</h3>
+              <h3 class="work-card-title"><span class="work-card-title-inner">Material Recognizer</span></h3>
               <p class="work-card-blurb">Computer vision project using machine learning to identify recyclable materials for environmental sustainability.</p>
               <a href="https://sortsmart.netlify.app/" target="_blank" class="work-card-link">Try Demo <span aria-hidden="true">&rarr;</span></a>
             </div>
-          </article>
+          </div>
+        </article>
 
-        </div>
       </div>
     </section>
 
