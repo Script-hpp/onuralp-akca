@@ -63,12 +63,21 @@ const motion = (function initMotionFoundation() {
   return { mm, breakpoints };
 })();
 
-// Shared A-mark geometry — the hero morphs through these stages, and the
-// page-load intro reuses the final `aMark` for its DrawSVG logo reveal so
-// both moments show the same brand shape.
+// Shared brand geometry — the hero morphs through these stages (starting
+// from oRing, the "O" of Onuralp — not a generic dot, the whole sequence is
+// built from the user's own name), and the page-load intro reuses the final
+// `aMark` for its DrawSVG logo reveal so both moments show the same shape.
 const AKCA_MARK_STAGES = {
-  dot:   "M100,88 C106.6,88 112,93.4 112,100 C112,106.6 106.6,112 100,112 C93.4,112 88,106.6 88,100 C88,93.4 93.4,88 100,88 Z",
-  node:  "M100,45 L148,72.5 L148,127.5 L100,155 L52,127.5 L52,72.5 Z",
+  // Two subpaths, wound in opposite directions, is what makes this render as
+  // a ring/hole (the letter "O") rather than a filled disc under the
+  // default nonzero fill-rule — same two-subpath technique aMark below
+  // already uses for its own crossbar notch.
+  oRing: "M100,55 C124.85,55 145,75.15 145,100 C145,124.85 124.85,145 100,145 C75.15,145 55,124.85 55,100 C55,75.15 75.15,55 100,55 Z M100,75 C86.2,75 75,86.2 75,100 C75,113.8 86.2,125 100,125 C113.8,125 125,113.8 125,100 C125,86.2 113.8,75 100,75 Z",
+  // Same outer ring, much thinner band — the "O" visibly opening/thinning
+  // right as it dissolves into the "Onuralp" text, so the conversion reads
+  // as one direct motion (ring -> word) instead of the ring disappearing
+  // and an unrelated word appearing after it.
+  oOpen: "M100,55 C124.85,55 145,75.15 145,100 C145,124.85 124.85,145 100,145 C75.15,145 55,124.85 55,100 C55,75.15 75.15,55 100,55 Z M100,62 C79.01,62 62,79.01 62,100 C62,120.99 79.01,138 100,138 C120.99,138 138,120.99 138,100 C138,79.01 120.99,62 100,62 Z",
   aMark: "M100,48 L146,152 L122,152 L113,130 L87,130 L78,152 L54,152 Z M96,112 L104,112 L100,94 Z"
 };
 
@@ -319,10 +328,22 @@ const AKCA_MARK_STAGES = {
 // ---------------------------------------------------------------------------
 // Scroll-Morph Hero
 // ---------------------------------------------------------------------------
-// STAGES: dot (rest) -> node (hexagon) -> aMark (A glyph), scroll-scrubbed via
-// ScrollTrigger. CSS renders the final state by default, so no-JS / reduced-
-// motion visitors always see the complete hero (badge, wordmark, tagline, CTAs)
-// without any script running.
+// Three stages, all built from the user's own name (nothing here is generic
+// decoration), and — per explicit feedback — a DIRECT conversion at every
+// step rather than separate moments in separate places: the SVG and both
+// wordmarks share one grid cell (.hero-morph-stack), so each stage replaces
+// the previous one right where it was, not somewhere else on the page.
+// oRing (the "O" of Onuralp, at rest on load) thins out via MorphSVG into
+// oOpen exactly as it fades, at the exact same moment "Onuralp" scales/
+// fades in via SplitText in that same spot — one continuous O-becomes-word
+// motion, not O -> unrelated shape -> gap -> word. "Onuralp" then fades/
+// lifts out as "AKCA" fades/scales in, landing the signature mark in the
+// same place again. Everything is scrubbed to one pinned ScrollTrigger
+// timeline, so scrolling back up runs the whole sequence in reverse. CSS
+// renders the final state by default (AKCA visible, Onuralp and the ring
+// never shown), so no-JS / reduced-motion visitors always see the complete,
+// static hero without any script running. Signature technique of this
+// section only — not reused elsewhere on the page.
 (function initScrollHero() {
   if (!motion) return;
 
@@ -336,18 +357,26 @@ const AKCA_MARK_STAGES = {
       const { reduced, isMobile } = context.conditions;
 
       if (reduced) {
-        // Static end-state only, no pin, no scrub. Wordmark stays plain text.
+        // Static end-state only, no pin, no scrub: final brand mark + AKCA,
+        // Onuralp (a mid-sequence, animation-only moment) never renders.
         gsap.set('#morphPath', { morphSVG: STAGES.aMark });
         return;
       }
 
-      const scrollDistance = isMobile ? 1200 : 2000;
+      // Shorter than the previous 4-stage version — one direct O->Onuralp
+      // conversion plus the Onuralp->AKCA landing needs less runway than a
+      // detour through an unrelated intermediate shape did.
+      const scrollDistance = isMobile ? 1300 : 2100;
       const parallaxAmp = isMobile ? 0.5 : 1;
 
-      // SplitText owns the char-splitting + masking; it auto-reverts the DOM
-      // (unwraps the chars) when this matchMedia context reverts.
-      const split = SplitText.create('.wordmark', { type: 'chars', mask: 'chars', charsClass: 'char' });
+      // SplitText owns the char-splitting + masking for Onuralp specifically
+      // (not AKCA, which is a plain fade/scale per the brief) and auto-
+      // reverts the DOM when this matchMedia context reverts.
+      const split = SplitText.create('.wordmark--onuralp', { type: 'chars', mask: 'chars', charsClass: 'char' });
       gsap.set(split.chars, { yPercent: 110, opacity: 0 });
+      gsap.set('.wordmark--onuralp', { opacity: 1 });
+      gsap.set('.wordmark--akca', { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' });
+      gsap.set('#morphPath', { morphSVG: STAGES.oRing, opacity: 1, scale: 1, transformOrigin: '50% 50%' });
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -360,9 +389,14 @@ const AKCA_MARK_STAGES = {
         }
       });
 
-      tl.to('#morphPath', { morphSVG: STAGES.node, ease: 'none' })
-        .to('#morphPath', { morphSVG: STAGES.aMark, ease: 'none' })
-        .to(split.chars, { yPercent: 0, opacity: 1, stagger: 0.02, ease: 'none' }, '-=0.2');
+      // Direct O -> Onuralp: the ring thins/dissolves (morph + fade + scale)
+      // at the exact same timeline position ("<") that "Onuralp" scales/
+      // fades in, in the exact same spot (.hero-morph-stack) — one
+      // conversion, not two separate effects in sequence.
+      tl.to('#morphPath', { morphSVG: STAGES.oOpen, opacity: 0, scale: 1.15, ease: 'none' })
+        .to(split.chars, { yPercent: 0, opacity: 1, stagger: 0.02, ease: 'none' }, '<')
+        .to('.wordmark--onuralp', { yPercent: -20, opacity: 0, ease: 'none' }, '+=0.3')                // Onuralp lifts out
+        .to('.wordmark--akca', { opacity: 1, scale: 1, ease: 'none' }, '<');                           // AKCA lands, same spot
 
       const parallaxTrigger = {
         trigger: '.scroll-hero',
@@ -582,8 +616,8 @@ const AKCA_MARK_STAGES = {
   if (!trigger) return;
 
   const images = [
-    { src: 'images/scuderia/hmi-first.png', alt: 'HMI steering-wheel display, first version', caption: 'Screen design and code — built entirely by me.' },
-    { src: 'images/scuderia/hmi-second.jpeg', alt: 'HMI steering-wheel display, second version', caption: 'Running live on my backend/infrastructure — the on-screen design here was a teammate\'s.' }
+    { src: 'images/scuderia/hmi-first.png', alt: 'HMI steering-wheel display, first version', caption: 'Screen design and code, built entirely by me.' },
+    { src: 'images/scuderia/hmi-second.jpeg', alt: 'HMI steering-wheel display, second version', caption: 'Running live on my backend/infrastructure. The on-screen design here was a teammate\'s.' }
   ];
   let index = 0;
 

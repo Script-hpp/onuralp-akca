@@ -22,7 +22,9 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="icon" href="favicon.ico">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 
@@ -75,11 +77,13 @@
         <div class="hero-parallax-content">
           <div class="neo-badge">AVAILABLE FOR WORK <span class="blink"></span></div>
 
-          <svg class="hero-morph-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-            <path id="morphPath" d="M100,88 C106.6,88 112,93.4 112,100 C112,106.6 106.6,112 100,112 C93.4,112 88,106.6 88,100 C88,93.4 93.4,88 100,88 Z"></path>
-          </svg>
-
-          <h1 class="wordmark">AKCA</h1>
+          <div class="hero-morph-stack">
+            <svg class="hero-morph-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <path id="morphPath" d="M100,55 C124.85,55 145,75.15 145,100 C145,124.85 124.85,145 100,145 C75.15,145 55,124.85 55,100 C55,75.15 75.15,55 100,55 Z M100,75 C86.2,75 75,86.2 75,100 C75,113.8 86.2,125 100,125 C113.8,125 125,113.8 125,100 C125,86.2 113.8,75 100,75 Z"></path>
+            </svg>
+            <h1 class="wordmark wordmark--onuralp">Onuralp</h1>
+            <h1 class="wordmark wordmark--akca">AKCA</h1>
+          </div>
 
           <p class="hero-text">I build impactful, innovative digital experiences in robotics, AI, and web.</p>
           <div class="hero-actions">
@@ -122,7 +126,7 @@
         <div class="about-copy">
           <span class="about-eyebrow">About Me</span>
           <h2 class="about-headline">Curiosity, <span class="about-headline-accent">compiled.</span></h2>
-          <p class="about-text" id="aboutText">19yo tech enthusiast, passionately building innovative projects across <span class="about-keyword">robotics</span>, <span class="about-keyword">AI</span>, and <span class="about-keyword">web</span> development — turning curiosity into things that make a difference.</p>
+          <p class="about-text" id="aboutText">20yo tech enthusiast, passionately building innovative projects across <span class="about-keyword">robotics</span>, <span class="about-keyword">AI</span>, and <span class="about-keyword">web</span> development, with a growing passion for <span class="about-keyword">motorsport</span> on the side. I like turning curiosity into things that make a difference.</p>
         </div>
         <div class="about-graphic" aria-hidden="true">
           <svg class="about-shape" viewBox="0 0 240 240" focusable="false">
@@ -159,7 +163,7 @@
                   </div>
                 </div>
                 <p class="experience-role">Dual Student, Applied Computer Science</p>
-                <p class="experience-desc">Starting October 2026 — a dual degree combining Applied Computer Science with hands-on work at Germany's central bank.</p>
+                <p class="experience-desc">Starting October 2026: a dual degree combining Applied Computer Science with hands-on work at Germany's central bank.</p>
               </div>
             </li>
 
@@ -176,7 +180,7 @@
                   </div>
                 </div>
                 <p class="experience-role">Software Engineer, Institute of Medical Informatics</p>
-                <p class="experience-desc">Built a web app for server administration — an overview and management layer for the institute's servers, with user assignment and integration into the existing Ansible infrastructure. Part-time, alongside finishing school.</p>
+                <p class="experience-desc">Built a web app for server administration: an overview and management layer for the institute's servers, with user assignment and integration into the existing Ansible infrastructure. Part-time, alongside finishing school.</p>
               </div>
             </li>
 
@@ -217,7 +221,7 @@
           <div class="work-card-surface">
             <div class="work-card-cover">
               <div class="work-card-cover-zoom">
-                <img src="images/main/hero.png" alt="NOWTT app interface" loading="lazy">
+                <img src="images/nowtt/cover.jpg" alt="NOWTT app interface" loading="lazy">
               </div>
             </div>
             <div class="work-card-scrim" aria-hidden="true"></div>
@@ -227,7 +231,7 @@
                 <span class="work-tag">Node.js</span>
               </div>
               <h3 class="work-card-title"><span class="work-card-title-inner">NOWTT</span></h3>
-              <p class="work-card-blurb">A polished, cross-platform mobile hub for students — interactive timetable, homework tracking, smart notifications.</p>
+              <p class="work-card-blurb">A polished, cross-platform mobile hub for students, with an interactive timetable, homework tracking, and smart notifications.</p>
               <a href="projects/nowtt.html" class="work-card-link">View Case Study <span aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
@@ -278,7 +282,7 @@
           <div class="work-card-surface">
             <div class="work-card-cover">
               <div class="work-card-cover-zoom">
-                <img src="images/game/environment.png" alt="CRR:ZR game environment" loading="lazy">
+                <img src="images/game/hud.png" alt="CRR:ZR in-game HUD and combat" loading="lazy">
               </div>
             </div>
             <div class="work-card-scrim" aria-hidden="true"></div>
@@ -296,13 +300,9 @@
 
         <article class="work-card" data-stack-index="4">
           <div class="work-card-surface">
-            <div class="work-card-cover work-card-cover--placeholder">
+            <div class="work-card-cover">
               <div class="work-card-cover-zoom">
-                <svg viewBox="0 0 200 140" aria-hidden="true" focusable="false">
-                  <rect x="20" y="15" width="160" height="110" rx="6"></rect>
-                  <path d="M20,95 L70,55 L105,80 L140,45 L180,75"></path>
-                  <circle cx="100" cy="70" r="5"></circle>
-                </svg>
+                <img src="images/material/cover.jpg" alt="Material recognizer detecting cans" loading="lazy">
               </div>
             </div>
             <div class="work-card-scrim" aria-hidden="true"></div>
@@ -363,6 +363,10 @@
               <a href="https://github.com/Script-hpp" target="_blank" class="contact-link">
                 <span class="contact-link-fill" aria-hidden="true"></span>
                 <span class="contact-link-label">GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/in/onuralp-akca-790b34374/" target="_blank" class="contact-link">
+                <span class="contact-link-fill" aria-hidden="true"></span>
+                <span class="contact-link-label">LinkedIn</span>
               </a>
               <a href="mailto:onuralpakca36@gmail.com" class="contact-link">
                 <span class="contact-link-fill" aria-hidden="true"></span>

@@ -96,9 +96,12 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* No `scroll-behavior: smooth` here on purpose: Lenis (script.js) already
+   owns all smooth-scrolling site-wide. Combining native smooth-scroll with
+   Lenis means any programmatic jump (window.scrollTo, an anchor link) gets
+   animated by BOTH systems at once, fighting over the same scroll position
+   — the reported bug where scrolling from the footer back up could get
+   stuck mid-page instead of reaching the very top. */
 
 /* ---------------------------------------------------------------------------
    PAGE TRANSITIONS (site-wide, every route)
@@ -614,10 +617,23 @@ body {
   will-change: transform;
 }
 
+/* The ring, "Onuralp" and "AKCA" all occupy the SAME grid cell — not three
+   separate moments in three separate places, but one shape directly
+   becoming one word becoming the next, at a single fixed point. The
+   wrapper's size follows whichever is largest (AKCA/Onuralp at full size). */
+.hero-morph-stack {
+  display: grid;
+  place-items: center;
+  margin: 20px 0;
+}
+
+.hero-morph-stack > * {
+  grid-area: 1 / 1;
+}
+
 .hero-morph-svg {
   width: clamp(140px, 22vw, 260px);
   height: auto;
-  margin: 20px 0;
   filter: drop-shadow(var(--shadow-lg));
 }
 
@@ -626,6 +642,14 @@ body {
   stroke: var(--accent-strong);
   stroke-width: 2;
   stroke-linejoin: round;
+  /* Safe default: hidden. #morphPath now shares a grid cell with the AKCA
+     wordmark (so the animated sequence can fade directly between them at
+     the same spot) — without this, no-JS/reduced-motion visitors would see
+     the mark and "AKCA" overlapping instead of the clean wordmark-only
+     end-state. script.js sets opacity back to 1 for animated visitors only
+     (every opacity tween in the scroll timeline already targets this same
+     #morphPath element, not the outer <svg>). */
+  opacity: 0;
 }
 
 .wordmark {
@@ -637,7 +661,18 @@ body {
   line-height: 1;
   text-transform: uppercase;
   color: var(--fg);
-  margin-bottom: 20px;
+  margin-bottom: 0;
+}
+
+/* Safe defaults (no JS / prefers-reduced-motion): the sequence's end-state
+   renders immediately — AKCA is the brand, Onuralp is a scroll-driven
+   mid-sequence moment for animated visitors only, never shown otherwise. */
+.wordmark--onuralp {
+  opacity: 0;
+}
+
+.wordmark--akca {
+  opacity: 1;
 }
 
 .hero-scroll-cue {
