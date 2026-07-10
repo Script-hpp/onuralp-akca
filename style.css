@@ -784,6 +784,13 @@ body {
   font-size: var(--step--1);
 }
 
+.neo-btn .btn-icon {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.4em;
+  flex-shrink: 0;
+}
+
 /* TICKER MARQUEE — velocity-reactive, see script.js initVelocityMarquees.
    Base type sits on the neutral tone; accent is used only as a highlight on
    separators/status tags, never as a solid block of color. */
