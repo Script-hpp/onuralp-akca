@@ -1896,6 +1896,22 @@ section {
   color: var(--fg-muted);
 }
 
+.footer-legal-links {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.footer-legal-links a {
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+
+.footer-legal-links a:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* ANIMATIONS */
 .slide-up {
   opacity: 0;

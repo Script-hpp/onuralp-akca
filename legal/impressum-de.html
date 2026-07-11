@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var supportsVT = 'onpagereveal' in window;
+        if (!reduced && !supportsVT) {
+          document.documentElement.classList.add('page-transition-pending');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impressum - Onuralp Akca</title>
+  <meta name="description" content="Impressum von akca.dev gemäß § 5 DDG.">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/projects/project-page.css">
+  <link rel="stylesheet" href="/legal/legal.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+  <div class="page-transition-overlay" aria-hidden="true"></div>
+
+  <nav class="neo-nav">
+    <div class="nav-content">
+      <a href="/" class="brand">akca<span class="brand-dot">.</span>dev</a>
+      <div class="nav-links">
+        <a href="/#about" class="nav-item">
+          <span class="nav-item-label">About</span>
+          <svg class="nav-underline" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="nav-underline-path" d="M0,2 L100,2"></path>
+          </svg>
+        </a>
+        <a href="/#projects" class="nav-item">
+          <span class="nav-item-label">Projects</span>
+          <svg class="nav-underline" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="nav-underline-path" d="M0,2 L100,2"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="legal-hero">
+      <h1 class="legal-title">Impressum</h1>
+      <p class="legal-updated">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
+      <p class="legal-lang-switch"><a href="/legal/impressum.html">English version</a></p>
+    </header>
+
+    <div class="legal-content">
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>
+        Onuralp Akca<br>
+        Georg-Wolff-Straße 12<br>
+        60439 Frankfurt am Main<br>
+        Deutschland
+      </p>
+
+      <h2>Kontakt</h2>
+      <p>
+        E-Mail: <a href="mailto:onuralpakca36@gmail.com">onuralpakca36@gmail.com</a><br>
+        Telefon: 017632466348
+      </p>
+
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <p>
+        Onuralp Akca<br>
+        Georg-Wolff-Straße 12<br>
+        60439 Frankfurt am Main
+      </p>
+
+      <h2>Haftung für Inhalte</h2>
+      <p>
+        Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG bin ich als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+      </p>
+      <p>
+        Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werde ich diese Inhalte umgehend entfernen.
+      </p>
+
+      <h2>Haftung für Links</h2>
+      <p>
+        Dieses Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Deshalb kann ich für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.
+      </p>
+      <p>
+        Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werde ich derartige Links umgehend entfernen.
+      </p>
+
+      <h2>Urheberrecht</h2>
+      <p>
+        Die durch mich erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.
+      </p>
+      <p>
+        Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht von mir erstellt wurden, werden die Urheberrechte Dritter beachtet.
+      </p>
+    </div>
+
+    <div class="legal-back-link project-back-link">
+      <a href="/" class="neo-btn">&larr; Zurück zur Startseite</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/gsap.min.js"></script>
+  <script src="/page-transitions.js"></script>
+  <script src="/micro-interactions.js"></script>
+</body>
+</html>
