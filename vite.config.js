@@ -6,6 +6,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        nowtt: resolve(__dirname, 'projects/nowtt.html'),
         crrzr: resolve(__dirname, 'projects/crrzr.html'),
         rover: resolve(__dirname, 'projects/rover.html'),
         ticketShop: resolve(__dirname, 'projects/ticket-shop.html'),
